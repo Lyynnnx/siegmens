@@ -1,0 +1,1719 @@
+version: '3.8'
+services:
+  controller:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.controller
+    container_name: controller
+    environment:
+      SIMULATION_REALISM_PROFILE: realistic
+      SIMULATION_TICK_HZ: '1.0'
+      SIMULATION_TIME_SCALE: '5.0'
+      SIMULATION_GUARDRAILS_ENABLED: '0'
+      CONTROLLER_AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.254.1
+    ports:
+    - 6000:6000
+  dashboard:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.dashboard
+    container_name: dashboard
+    depends_on:
+    - controller
+    environment:
+      CONTROLLER_AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.254.2
+    ports:
+    - 8000:8000
+  rack1-top-temperature:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack1-top-temperature
+    environment:
+      SENSOR_TYPE: temperature
+      SENSOR_POSITION: top
+      RACK_ID: '1'
+      TEAM_ID: '1'
+      SENSOR_ID: '0'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack1-top-temperature
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.1.0
+    depends_on:
+    - controller
+  rack1-top-smoke:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack1-top-smoke
+    environment:
+      SENSOR_TYPE: smoke
+      SENSOR_POSITION: top
+      RACK_ID: '1'
+      TEAM_ID: '1'
+      SENSOR_ID: '1'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack1-top-smoke
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.1.1
+    depends_on:
+    - controller
+  rack1-top-oxygen:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack1-top-oxygen
+    environment:
+      SENSOR_TYPE: oxygen
+      SENSOR_POSITION: top
+      RACK_ID: '1'
+      TEAM_ID: '1'
+      SENSOR_ID: '2'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack1-top-oxygen
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.1.2
+    depends_on:
+    - controller
+  rack1-top-proximity:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack1-top-proximity
+    environment:
+      SENSOR_TYPE: proximity
+      SENSOR_POSITION: top
+      RACK_ID: '1'
+      TEAM_ID: '1'
+      SENSOR_ID: '3'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack1-top-proximity
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.1.3
+    depends_on:
+    - controller
+  rack1-bottom-temperature:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack1-bottom-temperature
+    environment:
+      SENSOR_TYPE: temperature
+      SENSOR_POSITION: bottom
+      RACK_ID: '1'
+      TEAM_ID: '1'
+      SENSOR_ID: '10'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack1-bottom-temperature
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.1.10
+    depends_on:
+    - controller
+  rack1-bottom-smoke:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack1-bottom-smoke
+    environment:
+      SENSOR_TYPE: smoke
+      SENSOR_POSITION: bottom
+      RACK_ID: '1'
+      TEAM_ID: '1'
+      SENSOR_ID: '11'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack1-bottom-smoke
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.1.11
+    depends_on:
+    - controller
+  rack1-bottom-oxygen:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack1-bottom-oxygen
+    environment:
+      SENSOR_TYPE: oxygen
+      SENSOR_POSITION: bottom
+      RACK_ID: '1'
+      TEAM_ID: '1'
+      SENSOR_ID: '12'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack1-bottom-oxygen
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.1.12
+    depends_on:
+    - controller
+  rack1-bottom-proximity:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack1-bottom-proximity
+    environment:
+      SENSOR_TYPE: proximity
+      SENSOR_POSITION: bottom
+      RACK_ID: '1'
+      TEAM_ID: '1'
+      SENSOR_ID: '13'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack1-bottom-proximity
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.1.13
+    depends_on:
+    - controller
+  rack2-top-temperature:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack2-top-temperature
+    environment:
+      SENSOR_TYPE: temperature
+      SENSOR_POSITION: top
+      RACK_ID: '2'
+      TEAM_ID: '1'
+      SENSOR_ID: '0'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack2-top-temperature
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.2.0
+    depends_on:
+    - controller
+  rack2-top-smoke:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack2-top-smoke
+    environment:
+      SENSOR_TYPE: smoke
+      SENSOR_POSITION: top
+      RACK_ID: '2'
+      TEAM_ID: '1'
+      SENSOR_ID: '1'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack2-top-smoke
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.2.1
+    depends_on:
+    - controller
+  rack2-top-oxygen:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack2-top-oxygen
+    environment:
+      SENSOR_TYPE: oxygen
+      SENSOR_POSITION: top
+      RACK_ID: '2'
+      TEAM_ID: '1'
+      SENSOR_ID: '2'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack2-top-oxygen
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.2.2
+    depends_on:
+    - controller
+  rack2-top-proximity:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack2-top-proximity
+    environment:
+      SENSOR_TYPE: proximity
+      SENSOR_POSITION: top
+      RACK_ID: '2'
+      TEAM_ID: '1'
+      SENSOR_ID: '3'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack2-top-proximity
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.2.3
+    depends_on:
+    - controller
+  rack2-bottom-temperature:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack2-bottom-temperature
+    environment:
+      SENSOR_TYPE: temperature
+      SENSOR_POSITION: bottom
+      RACK_ID: '2'
+      TEAM_ID: '1'
+      SENSOR_ID: '10'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack2-bottom-temperature
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.2.10
+    depends_on:
+    - controller
+  rack2-bottom-smoke:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack2-bottom-smoke
+    environment:
+      SENSOR_TYPE: smoke
+      SENSOR_POSITION: bottom
+      RACK_ID: '2'
+      TEAM_ID: '1'
+      SENSOR_ID: '11'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack2-bottom-smoke
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.2.11
+    depends_on:
+    - controller
+  rack2-bottom-oxygen:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack2-bottom-oxygen
+    environment:
+      SENSOR_TYPE: oxygen
+      SENSOR_POSITION: bottom
+      RACK_ID: '2'
+      TEAM_ID: '1'
+      SENSOR_ID: '12'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack2-bottom-oxygen
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.2.12
+    depends_on:
+    - controller
+  rack2-bottom-proximity:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack2-bottom-proximity
+    environment:
+      SENSOR_TYPE: proximity
+      SENSOR_POSITION: bottom
+      RACK_ID: '2'
+      TEAM_ID: '1'
+      SENSOR_ID: '13'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack2-bottom-proximity
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.2.13
+    depends_on:
+    - controller
+  rack3-top-temperature:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack3-top-temperature
+    environment:
+      SENSOR_TYPE: temperature
+      SENSOR_POSITION: top
+      RACK_ID: '3'
+      TEAM_ID: '1'
+      SENSOR_ID: '0'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack3-top-temperature
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.3.0
+    depends_on:
+    - controller
+  rack3-top-smoke:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack3-top-smoke
+    environment:
+      SENSOR_TYPE: smoke
+      SENSOR_POSITION: top
+      RACK_ID: '3'
+      TEAM_ID: '1'
+      SENSOR_ID: '1'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack3-top-smoke
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.3.1
+    depends_on:
+    - controller
+  rack3-top-oxygen:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack3-top-oxygen
+    environment:
+      SENSOR_TYPE: oxygen
+      SENSOR_POSITION: top
+      RACK_ID: '3'
+      TEAM_ID: '1'
+      SENSOR_ID: '2'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack3-top-oxygen
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.3.2
+    depends_on:
+    - controller
+  rack3-top-proximity:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack3-top-proximity
+    environment:
+      SENSOR_TYPE: proximity
+      SENSOR_POSITION: top
+      RACK_ID: '3'
+      TEAM_ID: '1'
+      SENSOR_ID: '3'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack3-top-proximity
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.3.3
+    depends_on:
+    - controller
+  rack3-bottom-temperature:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack3-bottom-temperature
+    environment:
+      SENSOR_TYPE: temperature
+      SENSOR_POSITION: bottom
+      RACK_ID: '3'
+      TEAM_ID: '1'
+      SENSOR_ID: '10'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack3-bottom-temperature
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.3.10
+    depends_on:
+    - controller
+  rack3-bottom-smoke:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack3-bottom-smoke
+    environment:
+      SENSOR_TYPE: smoke
+      SENSOR_POSITION: bottom
+      RACK_ID: '3'
+      TEAM_ID: '1'
+      SENSOR_ID: '11'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack3-bottom-smoke
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.3.11
+    depends_on:
+    - controller
+  rack3-bottom-oxygen:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack3-bottom-oxygen
+    environment:
+      SENSOR_TYPE: oxygen
+      SENSOR_POSITION: bottom
+      RACK_ID: '3'
+      TEAM_ID: '1'
+      SENSOR_ID: '12'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack3-bottom-oxygen
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.3.12
+    depends_on:
+    - controller
+  rack3-bottom-proximity:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack3-bottom-proximity
+    environment:
+      SENSOR_TYPE: proximity
+      SENSOR_POSITION: bottom
+      RACK_ID: '3'
+      TEAM_ID: '1'
+      SENSOR_ID: '13'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack3-bottom-proximity
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.3.13
+    depends_on:
+    - controller
+  rack4-top-temperature:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack4-top-temperature
+    environment:
+      SENSOR_TYPE: temperature
+      SENSOR_POSITION: top
+      RACK_ID: '4'
+      TEAM_ID: '1'
+      SENSOR_ID: '0'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack4-top-temperature
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.4.0
+    depends_on:
+    - controller
+  rack4-top-smoke:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack4-top-smoke
+    environment:
+      SENSOR_TYPE: smoke
+      SENSOR_POSITION: top
+      RACK_ID: '4'
+      TEAM_ID: '1'
+      SENSOR_ID: '1'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack4-top-smoke
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.4.1
+    depends_on:
+    - controller
+  rack4-top-oxygen:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack4-top-oxygen
+    environment:
+      SENSOR_TYPE: oxygen
+      SENSOR_POSITION: top
+      RACK_ID: '4'
+      TEAM_ID: '1'
+      SENSOR_ID: '2'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack4-top-oxygen
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.4.2
+    depends_on:
+    - controller
+  rack4-top-proximity:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack4-top-proximity
+    environment:
+      SENSOR_TYPE: proximity
+      SENSOR_POSITION: top
+      RACK_ID: '4'
+      TEAM_ID: '1'
+      SENSOR_ID: '3'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack4-top-proximity
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.4.3
+    depends_on:
+    - controller
+  rack4-bottom-temperature:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack4-bottom-temperature
+    environment:
+      SENSOR_TYPE: temperature
+      SENSOR_POSITION: bottom
+      RACK_ID: '4'
+      TEAM_ID: '1'
+      SENSOR_ID: '10'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack4-bottom-temperature
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.4.10
+    depends_on:
+    - controller
+  rack4-bottom-smoke:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack4-bottom-smoke
+    environment:
+      SENSOR_TYPE: smoke
+      SENSOR_POSITION: bottom
+      RACK_ID: '4'
+      TEAM_ID: '1'
+      SENSOR_ID: '11'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack4-bottom-smoke
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.4.11
+    depends_on:
+    - controller
+  rack4-bottom-oxygen:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack4-bottom-oxygen
+    environment:
+      SENSOR_TYPE: oxygen
+      SENSOR_POSITION: bottom
+      RACK_ID: '4'
+      TEAM_ID: '1'
+      SENSOR_ID: '12'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack4-bottom-oxygen
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.4.12
+    depends_on:
+    - controller
+  rack4-bottom-proximity:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack4-bottom-proximity
+    environment:
+      SENSOR_TYPE: proximity
+      SENSOR_POSITION: bottom
+      RACK_ID: '4'
+      TEAM_ID: '1'
+      SENSOR_ID: '13'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack4-bottom-proximity
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.4.13
+    depends_on:
+    - controller
+  rack5-top-temperature:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack5-top-temperature
+    environment:
+      SENSOR_TYPE: temperature
+      SENSOR_POSITION: top
+      RACK_ID: '5'
+      TEAM_ID: '1'
+      SENSOR_ID: '0'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack5-top-temperature
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.5.0
+    depends_on:
+    - controller
+  rack5-top-smoke:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack5-top-smoke
+    environment:
+      SENSOR_TYPE: smoke
+      SENSOR_POSITION: top
+      RACK_ID: '5'
+      TEAM_ID: '1'
+      SENSOR_ID: '1'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack5-top-smoke
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.5.1
+    depends_on:
+    - controller
+  rack5-top-oxygen:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack5-top-oxygen
+    environment:
+      SENSOR_TYPE: oxygen
+      SENSOR_POSITION: top
+      RACK_ID: '5'
+      TEAM_ID: '1'
+      SENSOR_ID: '2'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack5-top-oxygen
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.5.2
+    depends_on:
+    - controller
+  rack5-top-proximity:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack5-top-proximity
+    environment:
+      SENSOR_TYPE: proximity
+      SENSOR_POSITION: top
+      RACK_ID: '5'
+      TEAM_ID: '1'
+      SENSOR_ID: '3'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack5-top-proximity
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.5.3
+    depends_on:
+    - controller
+  rack5-bottom-temperature:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack5-bottom-temperature
+    environment:
+      SENSOR_TYPE: temperature
+      SENSOR_POSITION: bottom
+      RACK_ID: '5'
+      TEAM_ID: '1'
+      SENSOR_ID: '10'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack5-bottom-temperature
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.5.10
+    depends_on:
+    - controller
+  rack5-bottom-smoke:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack5-bottom-smoke
+    environment:
+      SENSOR_TYPE: smoke
+      SENSOR_POSITION: bottom
+      RACK_ID: '5'
+      TEAM_ID: '1'
+      SENSOR_ID: '11'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack5-bottom-smoke
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.5.11
+    depends_on:
+    - controller
+  rack5-bottom-oxygen:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack5-bottom-oxygen
+    environment:
+      SENSOR_TYPE: oxygen
+      SENSOR_POSITION: bottom
+      RACK_ID: '5'
+      TEAM_ID: '1'
+      SENSOR_ID: '12'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack5-bottom-oxygen
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.5.12
+    depends_on:
+    - controller
+  rack5-bottom-proximity:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack5-bottom-proximity
+    environment:
+      SENSOR_TYPE: proximity
+      SENSOR_POSITION: bottom
+      RACK_ID: '5'
+      TEAM_ID: '1'
+      SENSOR_ID: '13'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack5-bottom-proximity
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.5.13
+    depends_on:
+    - controller
+  rack6-top-temperature:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack6-top-temperature
+    environment:
+      SENSOR_TYPE: temperature
+      SENSOR_POSITION: top
+      RACK_ID: '6'
+      TEAM_ID: '1'
+      SENSOR_ID: '0'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack6-top-temperature
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.6.0
+    depends_on:
+    - controller
+  rack6-top-smoke:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack6-top-smoke
+    environment:
+      SENSOR_TYPE: smoke
+      SENSOR_POSITION: top
+      RACK_ID: '6'
+      TEAM_ID: '1'
+      SENSOR_ID: '1'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack6-top-smoke
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.6.1
+    depends_on:
+    - controller
+  rack6-top-oxygen:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack6-top-oxygen
+    environment:
+      SENSOR_TYPE: oxygen
+      SENSOR_POSITION: top
+      RACK_ID: '6'
+      TEAM_ID: '1'
+      SENSOR_ID: '2'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack6-top-oxygen
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.6.2
+    depends_on:
+    - controller
+  rack6-top-proximity:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack6-top-proximity
+    environment:
+      SENSOR_TYPE: proximity
+      SENSOR_POSITION: top
+      RACK_ID: '6'
+      TEAM_ID: '1'
+      SENSOR_ID: '3'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack6-top-proximity
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.6.3
+    depends_on:
+    - controller
+  rack6-bottom-temperature:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack6-bottom-temperature
+    environment:
+      SENSOR_TYPE: temperature
+      SENSOR_POSITION: bottom
+      RACK_ID: '6'
+      TEAM_ID: '1'
+      SENSOR_ID: '10'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack6-bottom-temperature
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.6.10
+    depends_on:
+    - controller
+  rack6-bottom-smoke:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack6-bottom-smoke
+    environment:
+      SENSOR_TYPE: smoke
+      SENSOR_POSITION: bottom
+      RACK_ID: '6'
+      TEAM_ID: '1'
+      SENSOR_ID: '11'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack6-bottom-smoke
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.6.11
+    depends_on:
+    - controller
+  rack6-bottom-oxygen:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack6-bottom-oxygen
+    environment:
+      SENSOR_TYPE: oxygen
+      SENSOR_POSITION: bottom
+      RACK_ID: '6'
+      TEAM_ID: '1'
+      SENSOR_ID: '12'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack6-bottom-oxygen
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.6.12
+    depends_on:
+    - controller
+  rack6-bottom-proximity:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack6-bottom-proximity
+    environment:
+      SENSOR_TYPE: proximity
+      SENSOR_POSITION: bottom
+      RACK_ID: '6'
+      TEAM_ID: '1'
+      SENSOR_ID: '13'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack6-bottom-proximity
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.6.13
+    depends_on:
+    - controller
+  rack7-top-temperature:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack7-top-temperature
+    environment:
+      SENSOR_TYPE: temperature
+      SENSOR_POSITION: top
+      RACK_ID: '7'
+      TEAM_ID: '1'
+      SENSOR_ID: '0'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack7-top-temperature
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.7.0
+    depends_on:
+    - controller
+  rack7-top-smoke:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack7-top-smoke
+    environment:
+      SENSOR_TYPE: smoke
+      SENSOR_POSITION: top
+      RACK_ID: '7'
+      TEAM_ID: '1'
+      SENSOR_ID: '1'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack7-top-smoke
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.7.1
+    depends_on:
+    - controller
+  rack7-top-oxygen:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack7-top-oxygen
+    environment:
+      SENSOR_TYPE: oxygen
+      SENSOR_POSITION: top
+      RACK_ID: '7'
+      TEAM_ID: '1'
+      SENSOR_ID: '2'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack7-top-oxygen
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.7.2
+    depends_on:
+    - controller
+  rack7-top-proximity:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack7-top-proximity
+    environment:
+      SENSOR_TYPE: proximity
+      SENSOR_POSITION: top
+      RACK_ID: '7'
+      TEAM_ID: '1'
+      SENSOR_ID: '3'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack7-top-proximity
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.7.3
+    depends_on:
+    - controller
+  rack7-bottom-temperature:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack7-bottom-temperature
+    environment:
+      SENSOR_TYPE: temperature
+      SENSOR_POSITION: bottom
+      RACK_ID: '7'
+      TEAM_ID: '1'
+      SENSOR_ID: '10'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack7-bottom-temperature
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.7.10
+    depends_on:
+    - controller
+  rack7-bottom-smoke:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack7-bottom-smoke
+    environment:
+      SENSOR_TYPE: smoke
+      SENSOR_POSITION: bottom
+      RACK_ID: '7'
+      TEAM_ID: '1'
+      SENSOR_ID: '11'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack7-bottom-smoke
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.7.11
+    depends_on:
+    - controller
+  rack7-bottom-oxygen:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack7-bottom-oxygen
+    environment:
+      SENSOR_TYPE: oxygen
+      SENSOR_POSITION: bottom
+      RACK_ID: '7'
+      TEAM_ID: '1'
+      SENSOR_ID: '12'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack7-bottom-oxygen
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.7.12
+    depends_on:
+    - controller
+  rack7-bottom-proximity:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack7-bottom-proximity
+    environment:
+      SENSOR_TYPE: proximity
+      SENSOR_POSITION: bottom
+      RACK_ID: '7'
+      TEAM_ID: '1'
+      SENSOR_ID: '13'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack7-bottom-proximity
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.7.13
+    depends_on:
+    - controller
+  rack8-top-temperature:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack8-top-temperature
+    environment:
+      SENSOR_TYPE: temperature
+      SENSOR_POSITION: top
+      RACK_ID: '8'
+      TEAM_ID: '1'
+      SENSOR_ID: '0'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack8-top-temperature
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.8.0
+    depends_on:
+    - controller
+  rack8-top-smoke:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack8-top-smoke
+    environment:
+      SENSOR_TYPE: smoke
+      SENSOR_POSITION: top
+      RACK_ID: '8'
+      TEAM_ID: '1'
+      SENSOR_ID: '1'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack8-top-smoke
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.8.1
+    depends_on:
+    - controller
+  rack8-top-oxygen:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack8-top-oxygen
+    environment:
+      SENSOR_TYPE: oxygen
+      SENSOR_POSITION: top
+      RACK_ID: '8'
+      TEAM_ID: '1'
+      SENSOR_ID: '2'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack8-top-oxygen
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.8.2
+    depends_on:
+    - controller
+  rack8-top-proximity:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack8-top-proximity
+    environment:
+      SENSOR_TYPE: proximity
+      SENSOR_POSITION: top
+      RACK_ID: '8'
+      TEAM_ID: '1'
+      SENSOR_ID: '3'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack8-top-proximity
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.8.3
+    depends_on:
+    - controller
+  rack8-bottom-temperature:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack8-bottom-temperature
+    environment:
+      SENSOR_TYPE: temperature
+      SENSOR_POSITION: bottom
+      RACK_ID: '8'
+      TEAM_ID: '1'
+      SENSOR_ID: '10'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack8-bottom-temperature
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.8.10
+    depends_on:
+    - controller
+  rack8-bottom-smoke:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack8-bottom-smoke
+    environment:
+      SENSOR_TYPE: smoke
+      SENSOR_POSITION: bottom
+      RACK_ID: '8'
+      TEAM_ID: '1'
+      SENSOR_ID: '11'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack8-bottom-smoke
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.8.11
+    depends_on:
+    - controller
+  rack8-bottom-oxygen:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack8-bottom-oxygen
+    environment:
+      SENSOR_TYPE: oxygen
+      SENSOR_POSITION: bottom
+      RACK_ID: '8'
+      TEAM_ID: '1'
+      SENSOR_ID: '12'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack8-bottom-oxygen
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.8.12
+    depends_on:
+    - controller
+  rack8-bottom-proximity:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack8-bottom-proximity
+    environment:
+      SENSOR_TYPE: proximity
+      SENSOR_POSITION: bottom
+      RACK_ID: '8'
+      TEAM_ID: '1'
+      SENSOR_ID: '13'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack8-bottom-proximity
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.8.13
+    depends_on:
+    - controller
+  rack9-top-temperature:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack9-top-temperature
+    environment:
+      SENSOR_TYPE: temperature
+      SENSOR_POSITION: top
+      RACK_ID: '9'
+      TEAM_ID: '1'
+      SENSOR_ID: '0'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack9-top-temperature
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.9.0
+    depends_on:
+    - controller
+  rack9-top-smoke:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack9-top-smoke
+    environment:
+      SENSOR_TYPE: smoke
+      SENSOR_POSITION: top
+      RACK_ID: '9'
+      TEAM_ID: '1'
+      SENSOR_ID: '1'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack9-top-smoke
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.9.1
+    depends_on:
+    - controller
+  rack9-top-oxygen:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack9-top-oxygen
+    environment:
+      SENSOR_TYPE: oxygen
+      SENSOR_POSITION: top
+      RACK_ID: '9'
+      TEAM_ID: '1'
+      SENSOR_ID: '2'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack9-top-oxygen
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.9.2
+    depends_on:
+    - controller
+  rack9-top-proximity:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack9-top-proximity
+    environment:
+      SENSOR_TYPE: proximity
+      SENSOR_POSITION: top
+      RACK_ID: '9'
+      TEAM_ID: '1'
+      SENSOR_ID: '3'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack9-top-proximity
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.9.3
+    depends_on:
+    - controller
+  rack9-bottom-temperature:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack9-bottom-temperature
+    environment:
+      SENSOR_TYPE: temperature
+      SENSOR_POSITION: bottom
+      RACK_ID: '9'
+      TEAM_ID: '1'
+      SENSOR_ID: '10'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack9-bottom-temperature
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.9.10
+    depends_on:
+    - controller
+  rack9-bottom-smoke:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack9-bottom-smoke
+    environment:
+      SENSOR_TYPE: smoke
+      SENSOR_POSITION: bottom
+      RACK_ID: '9'
+      TEAM_ID: '1'
+      SENSOR_ID: '11'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack9-bottom-smoke
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.9.11
+    depends_on:
+    - controller
+  rack9-bottom-oxygen:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack9-bottom-oxygen
+    environment:
+      SENSOR_TYPE: oxygen
+      SENSOR_POSITION: bottom
+      RACK_ID: '9'
+      TEAM_ID: '1'
+      SENSOR_ID: '12'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack9-bottom-oxygen
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.9.12
+    depends_on:
+    - controller
+  rack9-bottom-proximity:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack9-bottom-proximity
+    environment:
+      SENSOR_TYPE: proximity
+      SENSOR_POSITION: bottom
+      RACK_ID: '9'
+      TEAM_ID: '1'
+      SENSOR_ID: '13'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack9-bottom-proximity
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.9.13
+    depends_on:
+    - controller
+  rack10-top-temperature:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack10-top-temperature
+    environment:
+      SENSOR_TYPE: temperature
+      SENSOR_POSITION: top
+      RACK_ID: '10'
+      TEAM_ID: '1'
+      SENSOR_ID: '0'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack10-top-temperature
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.10.0
+    depends_on:
+    - controller
+  rack10-top-smoke:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack10-top-smoke
+    environment:
+      SENSOR_TYPE: smoke
+      SENSOR_POSITION: top
+      RACK_ID: '10'
+      TEAM_ID: '1'
+      SENSOR_ID: '1'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack10-top-smoke
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.10.1
+    depends_on:
+    - controller
+  rack10-top-oxygen:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack10-top-oxygen
+    environment:
+      SENSOR_TYPE: oxygen
+      SENSOR_POSITION: top
+      RACK_ID: '10'
+      TEAM_ID: '1'
+      SENSOR_ID: '2'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack10-top-oxygen
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.10.2
+    depends_on:
+    - controller
+  rack10-top-proximity:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack10-top-proximity
+    environment:
+      SENSOR_TYPE: proximity
+      SENSOR_POSITION: top
+      RACK_ID: '10'
+      TEAM_ID: '1'
+      SENSOR_ID: '3'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack10-top-proximity
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.10.3
+    depends_on:
+    - controller
+  rack10-bottom-temperature:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack10-bottom-temperature
+    environment:
+      SENSOR_TYPE: temperature
+      SENSOR_POSITION: bottom
+      RACK_ID: '10'
+      TEAM_ID: '1'
+      SENSOR_ID: '10'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack10-bottom-temperature
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.10.10
+    depends_on:
+    - controller
+  rack10-bottom-smoke:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack10-bottom-smoke
+    environment:
+      SENSOR_TYPE: smoke
+      SENSOR_POSITION: bottom
+      RACK_ID: '10'
+      TEAM_ID: '1'
+      SENSOR_ID: '11'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack10-bottom-smoke
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.10.11
+    depends_on:
+    - controller
+  rack10-bottom-oxygen:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack10-bottom-oxygen
+    environment:
+      SENSOR_TYPE: oxygen
+      SENSOR_POSITION: bottom
+      RACK_ID: '10'
+      TEAM_ID: '1'
+      SENSOR_ID: '12'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack10-bottom-oxygen
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.10.12
+    depends_on:
+    - controller
+  rack10-bottom-proximity:
+    build:
+      context: ..
+      dockerfile: docker-deploy/Dockerfile.sensor
+    container_name: rack10-bottom-proximity
+    environment:
+      SENSOR_TYPE: proximity
+      SENSOR_POSITION: bottom
+      RACK_ID: '10'
+      TEAM_ID: '1'
+      SENSOR_ID: '13'
+      CONTROLLER_HOST: controller
+      CONTROLLER_PORT: '6000'
+      PUBLIC_SENSOR_HOST: rack10-bottom-proximity
+      PUBLIC_SENSOR_PORT: '5000'
+      AUTH_TOKEN: ${AUTH_TOKEN:?AUTH_TOKEN is not set - run python ensure_env.py}
+    networks:
+      dcnet:
+        ipv4_address: 10.1.10.13
+    depends_on:
+    - controller
+networks:
+  dcnet:
+    driver: bridge
+    ipam:
+      config:
+      - subnet: 10.1.0.0/16
+# CODE-SIGNATURE v1 alg=RSA-PSS(MGF1-SHA512,salt=max)/SHA-512 key=d121a11cffdf03a40cbaf3d8aff5164e sha512=d3895f62f0bf570cc3e799dfb363a92e726f35f1238290406478e711f25986d235e4203b8064f32e24173ab80480bfafec86fe3174913e956dbb14f474fa9fc6 sig=fMqscm3HB4KB3INbs7gQU6nojx8un4DZtf6Opo69HXbde8UMQ8N8EcPVjWJ8IVudPmcznDmAQgJ8cQ5GoBgkw1gVdz4PGC25uB6wyRBOA41t78B+5Tc6NvWbTXlXvGDgvyOnnicZgdf6PGthKfqOE8ZR+WhMC4JBkZpsdDJWCIMNPiGROpKJ/mosTRCZqKFEEhQc38gzlz0kdWH+A9/3naVXqUedaVu2zoscdEDzth5jCdkJUElkJrqdE4s5mVjlCo8MB8nNO3xVJcrX5Y/7GUdTE13QhIxjQcDCiV6eY745mLd5EyP9z8VT6EhwPFQ/L4JhgCz6YN+jaUij6PP7dZVlfsuO60o/tzrCiTJb3VJD/zDWLDGvVqMjxBTlWgqz0wad6wIg+ciTNtBbx/pYdivf+CghlxBlDf9dka85wXtD1xzqtxVQZLBG3q6fFDxgAQYNCavyxPX2sl3j1MJmLC/Qv1BNYOowAQr8oQLUV4GevAoFmA1J/7tzhBMHqOOrFP0OwYhnjhvhLCBuckQwIytXRopu1Ynrg/ypaRJ2Azb540/jk+ebiPLuKW9RbVNYPzPaGH1cNkJeyxO3Ue3qJahxYxRi89jLHu14lAiGzdnzPCedn8ahrEO2vU5GjdkYGBv9f4+Q/B8xxpA9+Az/ODf5QXAPmIJfoQ7Ul4aVGZFgD5P3dEHf/7ifIN5rOQhm1wZDJhV8M3h2YgCGCzwbvqyj6hTg7Xnak732z5cCtxBVlI3mVEgvkZnR7xarjMUh42pKfhHGDJBXV1l6LbrQLiRC0QvT+CN8kGwAey+DK+9NkaoZc7oECU8CflZsL0T1AdMRgwy/IUwO6bOgF7MoifBMZuEveoASyp1FKFJ6ulmE+i2PANtYngjLw2FDp48J5/aqER8lw+bbyOAOo+f+5mDL4U1wXRqx2rRMpdLFJ/uaclaBhZh8rrRe8bfQWrl/IinBVCd0zhaDned59UV7RYeCxivgrH2a+OSTnIY0l8QMUv+DZkwzZ/hOWCzsiDwshuvsr2mHp25wGEOPhjyVJuukaP3i8iWyfQrNLP5EJL3TlkRUoRLeveYKQriNWsHpC4OfUGJGKy6NaGjrlXNGPqqwE6dsB0mt/wVSsBv9UnhPegWOJvSQlBKcBHSpQzTwbR6JuYV5INK401Mpi1BIoQ7ih/utU+lajlm6suEgxPWCKcWp4gdfxbaxFWU9G7byjE1PQzgC3MzYskq50Pj3pgcU/BnxTeRalcAcH97L4VzgRdOTXCMZiN27GJRWyOnV/kKE9O8pksB7BSzAS/6DA6GREvI4ni7K1771ktXUmbgO+zkBkK0lhlW5sWQlNzGkEhHHSFF05Ox0S2uajXkX4Q==

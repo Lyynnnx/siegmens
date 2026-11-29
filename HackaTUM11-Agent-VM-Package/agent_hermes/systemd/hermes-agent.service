@@ -1,0 +1,35 @@
+[Unit]
+Description=Hermes hardware-protection agent
+# Ollama is expected to be installed and running as its own service
+# (the official installer registers "ollama.service"). This unit only
+# supervises the lightweight Python agent process.
+After=network-online.target ollama.service
+Wants=network-online.target
+Requires=ollama.service
+
+[Service]
+Type=simple
+User=hermes
+WorkingDirectory=/opt/agent_hermes
+EnvironmentFile=/opt/agent_hermes/.env
+ExecStart=/opt/agent_hermes/.venv/bin/python hermes_agent.py
+Restart=on-failure
+RestartSec=5
+
+# The agent process itself is stdlib + requests only; it should never need
+# more than a few tens of MB. This is a hard ceiling, not a tuning target —
+# if it is ever hit, that is a bug, not normal operation. The LLM runtime
+# (ollama.service) is bounded separately; see that unit / Modelfile for its
+# own memory ceiling, sized against the Pi's total 8GB budget.
+MemoryMax=512M
+MemoryHigh=256M
+
+# No network listener, no need for elevated privileges.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/agent_hermes
+
+[Install]
+WantedBy=multi-user.target
+# CODE-SIGNATURE v1 alg=RSA-PSS(MGF1-SHA512,salt=max)/SHA-512 key=d121a11cffdf03a40cbaf3d8aff5164e sha512=819b58275a8a9e2462a1d80104816caa73938aadee325609dc737480d6807bf805cab13be9e0c06de755245a87333ebdffb1e702a5cee30cc8e96e853468f0bd sig=dty5ttogbpiy1qyXK/rJpg7c+VS9yd30sF9/U5JBzan0ju8l3IwqpDvpl2FgJsLvzx+x9o2A1EsMkiXUBunRqIHQ0dVfky3WRBihZK1YPwAQZ6VAh1lb3whVvkqB0cy2Ai4kJ65g0+USlEQ48t4KgHAO5vpuhZxtml2W+3KBxno62ZsnchOW20SaVjBfzFtVN3/pnZXMEd68r/wDHT7O3W/ms/z6oL0Uc2evJMvZbVRHVAF8l4BNXU7C+8deJALwZ11KhMuetshVVSR/DK1eCkxk865JHhHKW4YC5UPgn7cSlo1yX+SjRwi+Rmk2WKnGv+57cIhToTaIiG2JuT13wQhmRVmKDrborPucRhimERQJjkATawQjVdLbxNktzfM5pU7OdWuad4/n6CPUKHm7lLLhLT9LIUBGrHNg0+4n3qGinrtf6bsxNYYnqTItmf6mcCIihm/DNaZs1mIu1A/kMbSpWZtxtXI0X+cfpfm10mp7BmCGQhWn4I5WfIgmr7t6gqk4enEqdd7Abw/nofmur6xWYg7F/ynMYpQboEHD07nrUSjluMgJF8+zvIL5Cp2a2cRwH5D5xO5LSG9NGeOSRlr+xnygr7RNB1oEI/Uf83wB+UaxNE8HggeKA5j7B4Mm8yKbKAbQBboA7uIEfqWV9whglDgC3As9XzoedMQgGwCXOgvvuA4UVr6QH4HV7CbkrWu0XsvQgrpjmNijlFgkFEjG4/EYVFZOcHcH7rTGbavUmgyBRxWII4bX4nuY3+lqkTEoxv1TrNO2Hsn8QhMpjteMgH7M1VipFBqECwYML7SBD5HkvjyAZwMj7PygFKGLCzRmXPXHxX2jCLXI/2RMvPkiqMDZJOWThW+U//VtGdZobDm0oNAoMkRXNg9pO1keN3pGvgIiko+RgqLstCu4A/zxLMbdy6eWKcKBgqMEES5fkvFPFpQ0h5eWjzhV7JfjHI2o6N4U2haLbmlfhKR6S+lvg+a76l0l+bBMWGV1dj0dvM/sb/NfqVNF9okMsrvKlFNy+JnI7OcqHHY2u/97ph1Yh9Y8306gv5J03Ek57BX5j8xrtziH2TvERhuw08sBq1ryAT3+Z3iwp1do5keKBOJWZxe/s7k5JN5Vfcd0cazxNQNPNzBk3D3w+JCgnczspugs80VFzl1tlIpazLEGGJDe8DoJ2dwcB6sQyaWGfm1vSCCKk6YPkF2Wh8heg2iIZKk7sFAszaHHk86QikQWGk2o7hP2EMLhbCfyTlykAi9LXbO/CJWRxZKG8I2NZGu6m+JPtP40RMurWqIbBv/cmQ33735C5bTM7ht7vNE4QpWkzX5DJKyQAMur5wGEzRBNXrDvTaeg7tTjay4q0Ndu8Q==

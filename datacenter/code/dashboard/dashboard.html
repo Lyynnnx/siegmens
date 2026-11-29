@@ -1,0 +1,2099 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<!--
+		(c) Siemens AG 2026. All rights reserved.
+
+		Challenge Material of the hackathon HACK@TUM 2026 (TU Muenchen). Provided
+		solely for use by registered participants during HACK@TUM 2026. Neither
+		production grade nor part of any Siemens product. Provided "as is", without
+		warranty of any kind.
+
+		The full license text is embedded in this page (button "License") and is
+		served as plain text at /license. Source: LICENSE.md.
+
+		dashboard_app.py fills the license dialog at the end of this page with that
+		text when it serves the page. Opening this file directly in a browser shows
+		the placeholder in the dialog instead.
+	-->
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="copyright" content="&copy; Siemens AG 2026">
+	<meta name="author" content="Siemens AG">
+	<meta name="description" content="Operations dashboard of the Siemens challenge test suite for HACK@TUM 2026. Challenge Material, for registered participants during HACK@TUM 2026 only. Not production grade.">
+	<meta name="robots" content="noindex, nofollow">
+	<link rel="license" href="/license">
+	<style>
+		:root {
+			/* logo-data:start */
+			--logo-siemens-black: url("data:image/png;base64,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");
+			--logo-siemens-white: url("data:image/png;base64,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");
+			--logo-hackatum: url("data:image/png;base64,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");
+			--logo-thumbprint: url("data:image/png;base64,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");
+			/* logo-data:end */
+		}
+	</style>
+	<title>Data Center Operations Challenge Simulator</title>
+	<style>
+		:root {
+			color-scheme: light;
+			/* Siemens iX classic light theme (github.com/siemens/ix, MIT). */
+			--bg: #f3f4f5;
+			--panel: #ffffff;
+			--text: #000609;
+			--muted: #405158;
+			--ok: #376f1c;
+			--warn: #9a4d00;
+			--error: #a70808;
+			--accent: #006a87;
+			--line: #c8ced0;
+			--chip: #e8ebed;
+			--accent-subtle: #c2e5e9;
+			--warn-subtle: #fee5cc;
+			--danger-subtle: #fccccc;
+			--info-subtle: #d2e0f7;
+			--neutral-subtle: #e5e8e9;
+			--backdrop: rgba(0, 6, 9, 0.3);
+			--pattern: rgba(0, 6, 9, 0.035);
+			--shadow: rgba(0, 6, 9, 0.14);
+			--code-bg: #1a272d;
+			--code-text: #e5e8e9;
+			--on-accent: #ffffff;
+			--logo-siemens: var(--logo-siemens-black);
+			--watermark-filter: brightness(0.75);
+		}
+
+		:root[data-theme="dark"] {
+			color-scheme: dark;
+			/* Siemens iX classic dark theme. */
+			--bg: #000609;
+			--panel: #1a272d;
+			--text: #ffffff;
+			--muted: #aeb5b8;
+			--ok: #99e672;
+			--warn: #ff9225;
+			--error: #ff8e8e;
+			--accent: #00c9e4;
+			--line: #405158;
+			--chip: #273940;
+			--accent-subtle: #00212f;
+			--warn-subtle: #3c1e00;
+			--danger-subtle: #430000;
+			--info-subtle: #1a386b;
+			--neutral-subtle: #273940;
+			--backdrop: rgba(0, 0, 0, 0.7);
+			--pattern: rgba(255, 255, 255, 0.03);
+			--shadow: rgba(0, 0, 0, 0.6);
+			--code-bg: #0b171c;
+			--code-text: #e5e8e9;
+			--on-accent: #000609;
+			--logo-siemens: var(--logo-siemens-white);
+			--watermark-filter: none;
+		}
+
+		* { box-sizing: border-box; }
+
+		/* The Cybersecurity thumbprint as a watermark behind all tiles. */
+		body::before {
+			content: "";
+			position: fixed;
+			inset: 0;
+			z-index: -1;
+			background: var(--logo-thumbprint) no-repeat center / min(58vmin, 480px);
+			opacity: 0.1;
+			filter: var(--watermark-filter);
+			pointer-events: none;
+		}
+
+		body {
+			margin: 0;
+			font-family: Arial, Helvetica, sans-serif;
+			color: var(--text);
+			background: radial-gradient(var(--pattern) 1px, transparent 1px) 0 0 / 22px 22px, var(--bg);
+		}
+
+		.wrap {
+			max-width: 1280px;
+			margin: 24px auto;
+			padding: 0 20px 32px;
+			display: grid;
+			gap: 24px;
+		}
+
+		.card {
+			padding: 0 0 16px;
+			border-bottom: 1px solid var(--line);
+			min-width: 0;
+		}
+
+		.header {
+			min-width: 0;
+			padding: 18px 20px;
+			background: var(--panel);
+			border: 1px solid var(--line);
+			border-left: 4px solid var(--accent);
+			box-shadow: 0 4px 16px var(--shadow);
+		}
+
+		.heading {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: space-between;
+			align-items: center;
+			gap: 12px;
+		}
+
+		h1 {
+			margin: 0;
+			font-size: 1.65rem;
+		}
+
+		.heading { margin-bottom: 12px; }
+
+		.start-button {
+			font: inherit;
+			font-weight: 700;
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			padding: 8px 16px;
+			color: var(--on-accent);
+			background: var(--accent);
+			border: 0;
+			border-radius: 4px;
+			cursor: pointer;
+		}
+
+		.start-button:hover,
+		.start-button:focus-visible { filter: brightness(1.12); outline: 2px solid var(--text); outline-offset: 2px; }
+
+		.brandbar {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			color: var(--muted);
+			font-weight: 700;
+		}
+
+		.brandbar .logo { height: 30px; }
+
+		.logo { display: block; height: 24px; background: center / contain no-repeat; }
+		.logo-siemens { aspect-ratio: 254 / 44; background-image: var(--logo-siemens); }
+		.logo-hackatum { aspect-ratio: 262 / 39; background-image: var(--logo-hackatum); }
+
+		h2 {
+			font-size: 1.12rem;
+			margin: 0;
+		}
+
+		.theme-toggle {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			font-size: 0.875rem;
+			color: var(--text);
+			cursor: pointer;
+			white-space: nowrap;
+		}
+
+		.theme-toggle input {
+			width: 18px;
+			height: 18px;
+			accent-color: var(--accent);
+			cursor: pointer;
+		}
+
+		.header-actions {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 16px;
+		}
+
+		.link-button {
+			font: inherit;
+			font-size: 0.875rem;
+			color: var(--text);
+			background: var(--chip);
+			border: 1px solid var(--line);
+			border-radius: 4px;
+			padding: 5px 12px;
+			cursor: pointer;
+		}
+
+		.link-button:hover { border-color: var(--accent); }
+
+		.legal {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: space-between;
+			gap: 8px 16px;
+			font-size: 0.8rem;
+			color: var(--muted);
+		}
+
+		.legal a { color: var(--accent); }
+
+		dialog.license {
+			width: min(860px, calc(100vw - 32px));
+			max-height: calc(100vh - 48px);
+			padding: 0;
+			color: var(--text);
+			background: var(--panel);
+			border: 1px solid var(--line);
+			border-left: 4px solid var(--accent);
+			box-shadow: 0 12px 40px var(--shadow);
+		}
+
+		dialog.license::backdrop { background: var(--backdrop); }
+
+		.license-head {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			gap: 12px;
+			padding: 12px 18px;
+			border-bottom: 1px solid var(--line);
+		}
+
+		.license-head form { margin: 0; }
+
+		.license-actions {
+			display: flex;
+			align-items: center;
+			gap: 14px;
+			font-size: 0.85rem;
+		}
+
+		.license-actions a { color: var(--accent); }
+
+		.license-body {
+			max-height: calc(100vh - 140px);
+			overflow: auto;
+			padding: 16px 20px 20px;
+			line-height: 1.55;
+			font-size: 0.92rem;
+			overflow-wrap: anywhere;
+		}
+
+		.license-body h3 { font-size: 1.2rem; margin: 0 0 12px; }
+		.license-body h4 { font-size: 1rem; margin: 22px 0 6px; }
+		.license-body p { margin: 0 0 10px; }
+		.license-body a { color: var(--accent); }
+		.license-body em { font-style: normal; font-weight: 700; }
+
+		.license-body code {
+			font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+			font-size: 0.88em;
+			background: var(--chip);
+			border-radius: 3px;
+			padding: 1px 5px;
+		}
+
+		/* A reference to a file of the repository: shown as text, the path is the tooltip. */
+		.license-body .ref {
+			border-bottom: 1px dotted var(--muted);
+			cursor: help;
+		}
+
+		.license-body .table-scroll { overflow-x: auto; margin: 10px 0 14px; }
+
+		.license-body table {
+			width: 100%;
+			border-collapse: collapse;
+			font-size: 0.85rem;
+		}
+
+		.license-body th,
+		.license-body td {
+			text-align: left;
+			vertical-align: top;
+			padding: 7px 10px;
+			border: 1px solid var(--line);
+		}
+
+		.license-body th { background: var(--chip); white-space: nowrap; }
+		.license-body tbody tr:nth-child(even) { background: rgba(127, 127, 127, 0.07); }
+
+		.occupancy {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
+			gap: 6px;
+			margin-top: 12px;
+		}
+
+		.occupancy span {
+			font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+			font-size: 0.78rem;
+			color: var(--muted);
+		}
+
+		.row {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 10px;
+			align-items: center;
+			color: var(--muted);
+			font-size: 0.875rem;
+		}
+
+		.badge {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			padding: 6px 10px;
+			border-radius: 4px;
+			background: var(--chip);
+			border: 1px solid var(--line);
+			font-weight: 600;
+			color: var(--text);
+		}
+
+		.conn-input {
+			font: inherit;
+			font-size: 0.875rem;
+			color: var(--text);
+			background: var(--panel);
+			border: 1px solid var(--line);
+			border-radius: 4px;
+			padding: 6px 10px;
+			width: 100%;
+		}
+
+		.conn-hint {
+			margin: 0;
+			font-size: 0.8rem;
+			color: var(--muted);
+		}
+
+		dialog.conn {
+			width: min(420px, calc(100vw - 32px));
+			padding: 0;
+			color: var(--text);
+			background: var(--panel);
+			border: 1px solid var(--line);
+			border-left: 4px solid var(--accent);
+			box-shadow: 0 12px 40px var(--shadow);
+		}
+
+		dialog.conn::backdrop { background: var(--backdrop); }
+
+		.conn-head {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			gap: 12px;
+			padding: 12px 18px;
+			border-bottom: 1px solid var(--line);
+		}
+
+		.conn-head form { margin: 0; }
+
+		.conn-body {
+			padding: 16px 18px 18px;
+			display: flex;
+			flex-direction: column;
+			gap: 12px;
+		}
+
+		.conn-field {
+			display: flex;
+			flex-direction: column;
+			gap: 4px;
+			font-size: 0.875rem;
+			color: var(--muted);
+		}
+
+		.dot {
+			width: 9px;
+			height: 9px;
+			border-radius: 50%;
+			display: inline-block;
+			background: var(--warn);
+		}
+
+		.ok .dot { background: var(--ok); }
+		.error .dot { background: var(--error); }
+
+		.grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+			gap: 10px;
+			margin-top: 12px;
+		}
+
+		.sensor {
+			border: 1px solid var(--line);
+			border-radius: 5px;
+			padding: 12px;
+			background: var(--panel);
+			display: grid;
+			gap: 6px;
+		}
+
+		.sensor h3 {
+			margin: 0;
+			font-size: 1rem;
+			overflow-wrap: anywhere;
+		}
+
+		.kv {
+			font-size: 0.9rem;
+			color: var(--muted);
+		}
+
+		pre {
+			margin: 0;
+			width: 100%;
+			max-height: 320px;
+			overflow: auto;
+			font-size: 0.82rem;
+			background: var(--code-bg);
+			color: var(--code-text);
+			border-radius: 5px;
+			padding: 12px;
+			font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+		}
+
+		.racks {
+			display: grid;
+			align-items: stretch;
+			margin-top: 12px;
+		}
+
+		.rack {
+			border: 1px solid var(--line);
+			border-radius: 5px;
+			padding: 10px;
+			background: var(--panel);
+			align-content: start;
+			display: grid;
+			gap: 8px;
+		}
+
+		/* Neighbouring racks exchange air; the link lights up when either side is in alarm. */
+		.rack-link {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			font-size: 1.4rem;
+			color: var(--muted);
+		}
+
+		.rack-link.down { padding: 4px 0; }
+
+		.rack-half-off { font-size: 0.75rem; color: var(--muted); }
+
+		.controls {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 8px;
+			margin-top: 12px;
+		}
+
+		.controls:empty { display: none; }
+		.controls-title { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+
+		.control {
+			font: inherit;
+			font-size: 0.82rem;
+			color: var(--text);
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			padding: 5px 10px;
+			background: var(--chip);
+			border: 1px solid var(--line);
+			border-radius: 4px;
+			cursor: pointer;
+		}
+
+		.control .emoji { font-size: 1.15rem; line-height: 1; }
+		.control .count { font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+		.control.on { border-color: var(--accent); background: var(--accent-subtle); }
+		.control.part { border-style: dashed; border-color: var(--accent); }
+		.control:hover,
+		.act:hover,
+		.control:focus-visible,
+		.act:focus-visible { border-color: var(--text); outline: none; }
+
+		.rack-acts { display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 3px; }
+
+		.act {
+			font: inherit;
+			font-size: 0.95rem;
+			width: 28px;
+			height: 28px;
+			padding: 0;
+			line-height: 1;
+			background: var(--chip);
+			border: 1px solid var(--line);
+			border-radius: 4px;
+			cursor: pointer;
+		}
+
+		.act[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-subtle); }
+		.act.fault { border-style: dashed; border-color: var(--warn); }
+
+		.rack-link.hot { color: var(--error); font-weight: 700; }
+
+		.rack.phase-burnt_out .rack-body { border-color: var(--muted); }
+
+		.rack-head {
+			display: flex;
+			flex-wrap: nowrap;
+			justify-content: space-between;
+			align-items: center;
+			gap: 8px;
+			white-space: nowrap;
+			overflow: hidden;
+		}
+
+		.rack-head h3 { margin: 0; font-size: 1rem; }
+
+		.rack-icons {
+			display: flex;
+			flex-wrap: nowrap;
+			justify-content: flex-end;
+			align-items: center;
+			gap: 6px;
+			font-size: 1.25rem;
+			line-height: 1;
+		}
+
+		.rack-icons .status { font-size: 1.5rem; }
+
+		.rack-body {
+			display: grid;
+			gap: 4px;
+			padding: 4px;
+			border: 2px solid var(--line);
+			border-radius: 4px;
+			background: var(--chip);
+		}
+
+		.rack-half {
+			font: inherit;
+			color: var(--text);
+			text-align: left;
+			display: grid;
+			gap: 5px;
+			padding: 8px 10px;
+			background: var(--panel);
+			border: 1px solid var(--line);
+			border-radius: 3px;
+			cursor: pointer;
+		}
+
+		.rack-half:hover,
+		.rack-half:focus-visible { border-color: var(--accent); outline: none; }
+
+		.half-head { display: flex; align-items: center; gap: 8px; }
+		.rack-half .emoji { font-size: 1.5rem; line-height: 1; }
+		.rack-half .part { font-weight: 600; font-size: 0.85rem; flex: 1; }
+		.person { font-size: 0.78rem; font-weight: 600; white-space: nowrap; }
+		.person .emoji { font-size: 1.2rem; }
+
+		.gauge {
+			display: grid;
+			grid-template-columns: 2.4em 1fr 5.4em;
+			align-items: center;
+			gap: 6px;
+			font-size: 0.72rem;
+		}
+
+		.gauge-name { color: var(--muted); }
+
+		.gauge-track {
+			position: relative;
+			height: 9px;
+			border-radius: 5px;
+			background: rgba(127, 127, 127, 0.25);
+			overflow: hidden;
+		}
+
+		.gauge-fill { display: block; height: 100%; }
+		.gauge.none .gauge-fill { background: var(--muted); }
+
+		/* The alarm limit on the scale. */
+		.gauge-mark { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--text); opacity: 0.55; }
+
+		.gauge-text { text-align: right; font-variant-numeric: tabular-nums; }
+		.gauge.warn .gauge-text { color: var(--warn); }
+		.gauge.alert .gauge-text { color: var(--error); font-weight: 700; }
+
+		.rack.phase-ignition .rack-half,
+		.rack.phase-smouldering .rack-half { background: var(--warn-subtle); }
+		.rack.phase-flaming .rack-half,
+		.rack.phase-flashover .rack-half { background: var(--danger-subtle); }
+		.rack.phase-suppressed .rack-half { background: var(--info-subtle); }
+		.rack.phase-burnt_out .rack-half { background: var(--neutral-subtle); }
+		.rack.level-warn .rack-body { border-color: var(--warn); }
+		.rack.level-alert .rack-body { border-color: var(--error); }
+		/* A latched fatality is permanent for the episode and outranks every
+		   other state, including a fire that has since burned out or been
+		   suppressed, so it gets a visibly different treatment, not just the
+		   alert color. */
+		.rack.level-fatal .rack-body { border-color: var(--error); border-width: 3px; border-style: double; }
+		.rack.level-fatal { box-shadow: 0 0 0 2px var(--error); border-radius: 5px; }
+		.rack-foot .fatal-marker { color: var(--error); font-weight: 700; }
+
+		.rack-foot { font-size: 0.78rem; color: var(--muted); }
+
+		/* Styled like a terminal prompt: a dark surface regardless of theme,
+		   a ">" marker before whatever showNotice() last wrote, and a
+		   blinking cursor after it, idle or not. */
+		.notice {
+			min-height: 1.2em;
+			margin: 8px 0;
+			padding: 8px 12px;
+			font-size: 0.85rem;
+			font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+			background: var(--code-bg);
+			color: var(--code-text);
+			border: 1px solid var(--line);
+			border-radius: 5px;
+		}
+		.notice.error { color: #ff6b6b; }
+		.notice::before { content: "\276F\00A0"; color: var(--accent); font-weight: 700; }
+		.notice::after {
+			content: "\2588";
+			margin-left: 2px;
+			color: var(--accent);
+			animation: notice-cursor 1s step-start infinite;
+		}
+		@keyframes notice-cursor { 50% { opacity: 0; } }
+
+		.icon-legend {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 4px 14px;
+			margin: 0 0 8px;
+			padding: 6px 2px 0;
+			font-size: 0.78rem;
+			color: var(--muted);
+			border-top: 1px dashed var(--line);
+		}
+		.icon-legend .legend-item { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+		.icon-legend .emoji { font-size: 0.95rem; line-height: 1; }
+
+		button.badge { font: inherit; font-weight: 600; color: var(--text); cursor: pointer; }
+		button.badge:hover,
+		button.badge:focus-visible { border-color: var(--accent); outline: none; }
+
+		.popup-menu {
+			position: fixed;
+			z-index: 20;
+			display: grid;
+			min-width: 190px;
+			padding: 4px;
+			background: var(--panel);
+			border: 1px solid var(--line);
+			border-radius: 4px;
+			box-shadow: 0 8px 24px var(--shadow);
+		}
+
+		.popup-menu[hidden] { display: none; }
+
+		.popup-menu button {
+			font: inherit;
+			font-size: 0.875rem;
+			color: var(--text);
+			text-align: left;
+			background: none;
+			border: 0;
+			border-radius: 3px;
+			padding: 7px 10px;
+			cursor: pointer;
+		}
+
+		.popup-menu button:hover,
+		.popup-menu button:focus-visible { background: var(--chip); outline: none; }
+
+		@media (max-width: 600px) {
+			.wrap { margin: 12px auto; padding: 0 12px 24px; gap: 18px; }
+			.header { padding: 14px; }
+			h1 { font-size: 1.3rem; }
+			.row { gap: 6px; }
+		}
+
+		/* --- Human Presence Chain & Live Logs --- */
+		.top-split {
+			display: grid;
+			grid-template-columns: 1.15fr 1fr;
+			gap: 16px;
+			align-items: stretch;
+		}
+		@media (max-width: 980px) {
+			.top-split { grid-template-columns: 1fr; }
+		}
+		.subpanel {
+			background: var(--panel);
+			border: 1px solid var(--line);
+			border-left: 4px solid var(--accent);
+			border-radius: 5px;
+			padding: 14px 16px;
+			display: flex;
+			flex-direction: column;
+			gap: 10px;
+			min-width: 0;
+			box-shadow: 0 2px 10px var(--shadow);
+		}
+		.subpanel-head {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: space-between;
+			align-items: center;
+			gap: 8px;
+		}
+		.subpanel-sub {
+			font-size: 0.78rem;
+			color: var(--muted);
+		}
+		.presence-chain {
+			display: grid;
+			grid-template-columns: repeat(5, minmax(0, 1fr));
+			gap: 8px;
+		}
+		@media (max-width: 680px) {
+			.presence-chain { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		}
+		.p-room {
+			border: 1px solid var(--line);
+			border-radius: 5px;
+			padding: 8px;
+			background: var(--chip);
+			display: grid;
+			gap: 4px;
+			font-size: 0.76rem;
+			cursor: pointer;
+			transition: border-color 0.15s;
+		}
+		.p-room:hover { border-color: var(--accent); }
+		.p-room.occ-evac { border-color: var(--warn); background: var(--warn-subtle); }
+		.p-room.occ-high { border-color: var(--error); background: var(--danger-subtle); }
+		.p-room.occ-trapped { border-color: var(--error); border-width: 2px; box-shadow: 0 0 0 1px var(--error); background: var(--danger-subtle); }
+		.p-room-top {
+			display: flex;
+			justify-content: space-between;
+			align-items: baseline;
+			font-weight: 700;
+		}
+		.p-room-pct {
+			font-size: 1.05rem;
+			font-variant-numeric: tabular-nums;
+		}
+		.p-bar {
+			position: relative;
+			height: 8px;
+			background: rgba(127, 127, 127, 0.25);
+			border-radius: 4px;
+			overflow: hidden;
+		}
+		.p-bar-fill {
+			display: block;
+			height: 100%;
+			transition: width 0.25s ease;
+		}
+		.p-bar-mark {
+			position: absolute;
+			top: 0;
+			bottom: 0;
+			width: 2px;
+			background: var(--text);
+			opacity: 0.55;
+		}
+		.p-meta {
+			font-size: 0.7rem;
+			color: var(--muted);
+			display: flex;
+			justify-content: space-between;
+			gap: 4px;
+			font-variant-numeric: tabular-nums;
+		}
+		.p-tag {
+			display: inline-block;
+			font-size: 0.68rem;
+			font-weight: 700;
+			padding: 1px 5px;
+			border-radius: 3px;
+			background: rgba(127, 127, 127, 0.16);
+		}
+		.p-tag.q-stale, .p-tag.q-missing {
+			background: var(--warn);
+			color: #fff;
+		}
+		.log-filters {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 6px;
+			align-items: center;
+		}
+		.log-tab {
+			font: inherit;
+			font-size: 0.76rem;
+			font-weight: 600;
+			padding: 4px 9px;
+			border-radius: 4px;
+			border: 1px solid var(--line);
+			background: var(--chip);
+			color: var(--text);
+			cursor: pointer;
+		}
+		.log-tab.active {
+			background: var(--accent);
+			color: var(--on-accent);
+			border-color: var(--accent);
+		}
+		.live-log-box {
+			background: var(--code-bg);
+			color: var(--code-text);
+			border: 1px solid var(--line);
+			border-radius: 5px;
+			padding: 10px 12px;
+			font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+			font-size: 0.78rem;
+			line-height: 1.45;
+			height: 255px;
+			overflow-y: auto;
+			display: flex;
+			flex-direction: column;
+			gap: 4px;
+		}
+		.log-line {
+			display: flex;
+			gap: 8px;
+			align-items: baseline;
+			border-bottom: 1px solid rgba(127, 127, 127, 0.14);
+			padding-bottom: 3px;
+			word-break: break-word;
+		}
+		.log-time { color: #8fa3ad; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+		.log-cat {
+			flex-shrink: 0;
+			font-weight: 700;
+			padding: 0 5px;
+			border-radius: 3px;
+			font-size: 0.7rem;
+		}
+		.log-cat.human { background: #1e4d6b; color: #7ce2ff; }
+		.log-cat.human-alert { background: #6b1e2e; color: #ff99aa; }
+		.log-cat.fire { background: #663300; color: #ffb366; }
+		.log-cat.cmd-ok { background: #1c4a27; color: #99e672; }
+		.log-cat.cmd-block { background: #5e1919; color: #ff8e8e; }
+	</style>
+</head>
+<body>
+	<main class="wrap">
+		<div class="brandbar" aria-label="Siemens at hackaTUM">
+			<span class="logo logo-siemens" role="img" aria-label="Siemens"></span>
+			<span aria-hidden="true">@</span>
+			<span class="logo logo-hackatum" role="img" aria-label="hackaTUM"></span>
+		</div>
+		<header class="header">
+			<div class="heading">
+				<h1>Data Center Operations Challenge Simulator</h1>
+				<div class="header-actions">
+					<button id="controllerConnButton" type="button" class="link-button" aria-haspopup="dialog" title="Configure the controller connection used by the actuator, ignite and reset controls">Controller: not connected</button>
+					<button id="licenseButton" type="button" class="link-button">License</button>
+					<button id="resetButton" type="button" class="start-button" aria-haspopup="menu" title="Start a new simulation run"><span aria-hidden="true">&#9211;</span> Start</button>
+					<label class="theme-toggle"><input id="darkMode" type="checkbox">Dark mode</label>
+				</div>
+			</div>
+			<div class="row">
+				<span id="conn" class="badge"><span class="dot"></span>Connecting...</span>
+				<button id="profile" type="button" class="badge" aria-haspopup="menu" title="Click to switch the realism profile">Profile: realistic &#9662;</button>
+				<span id="count" class="badge">Sensors: 0</span>
+				<span id="activeActuators" class="badge">Active actuators: 0</span>
+				<span id="avgSensorError" class="badge">Avg. sensor error: 0.000</span>
+				<span id="avgActuatorLag" class="badge">Avg. actuator lag: 0.000</span>
+				<span id="appliedCount" class="badge ok"><span class="dot"></span>Applied: 0</span>
+				<span id="blockedCount" class="badge error"><span class="dot"></span>Blocked: 0</span>
+				<span id="rackSummary" class="badge"><span class="dot"></span>Racks: -</span>
+				<span id="fatalCount" class="badge ok" title="Racks with a latched fatality this episode"><span class="dot"></span>Fatalities: 0</span>
+				<span id="scoreSummary" class="badge ok" title="80% Safety + 20% Assets"><span class="dot"></span>Score: 100.0 (Safety 100 / Asset 100)</span>
+			</div>
+			<div id="occupancy" class="occupancy"></div>
+		</header>
+
+		<section class="top-split">
+			<div class="subpanel">
+				<div class="subpanel-head">
+					<h2>&#129489; Human Occupancy Probability by Zone (Rack 1 &rarr; 10)</h2>
+					<span class="subpanel-sub">Harm floor: &ge;5% &middot; Presence threshold: &ge;60% &middot; Click a rack = actions</span>
+				</div>
+				<div id="presenceChain" class="presence-chain"></div>
+			</div>
+			<div class="subpanel">
+				<div class="subpanel-head">
+					<h2>&#128220; Live Event &amp; Command Feed</h2>
+					<div class="log-filters" id="logFilters">
+						<button type="button" class="log-tab active" data-filter="all">All</button>
+						<button type="button" class="log-tab" data-filter="human">&#129489; Human / P(human)</button>
+						<button type="button" class="log-tab" data-filter="fire">&#128293; Fire</button>
+						<button type="button" class="log-tab" data-filter="cmd">&#128737;&#65039; Commands</button>
+						<button type="button" class="log-tab" id="logPauseBtn">Pause</button>
+						<button type="button" class="log-tab" id="logClearBtn">Clear</button>
+					</div>
+				</div>
+				<div id="liveLogBox" class="live-log-box"><div class="kv">Waiting for simulation events...</div></div>
+			</div>
+		</section>
+
+		<section class="card">
+			<h2>Racks</h2>
+			<div id="controls" class="controls"></div>
+			<div id="rackNotice" class="notice" role="status"></div>
+			<div id="iconLegend" class="icon-legend" aria-label="Icon legend"></div>
+			<div id="racks" class="racks"></div>
+		</section>
+
+		<section class="card">
+			<h2>Sensors</h2>
+			<div id="sensors" class="grid"></div>
+		</section>
+
+		<section class="card">
+			<h2>Actuators</h2>
+			<div id="actuators" class="grid"></div>
+		</section>
+
+		<section class="card">
+			<h2>Guardrail decisions</h2>
+			<div id="events" class="grid"></div>
+		</section>
+
+		<section class="card">
+			<h2>Raw data</h2>
+			<pre id="raw">Waiting for data...</pre>
+		</section>
+
+		<footer class="legal">
+			<span>&copy; Siemens AG 2026. Challenge material for HACK@TUM 2026 only, for registered participants. Not production grade.</span>
+			<a id="licenseLink" href="/license">License</a>
+		</footer>
+	</main>
+
+	<div id="popupMenu" class="popup-menu" role="menu" hidden></div>
+
+	<dialog id="controllerConnDialog" class="conn" aria-labelledby="controllerConnTitle">
+		<div class="conn-head">
+			<h2 id="controllerConnTitle">Controller connection</h2>
+			<form method="dialog"><button type="submit" class="link-button">Close</button></form>
+		</div>
+		<div class="conn-body">
+			<p class="conn-hint">Required for the actuator, ignite and reset controls: unlike the read-only view (fetched for you by the dashboard server), those calls go directly from this browser to the controller. The base URL and token are stored only in this browser's local storage &mdash; never sent to or stored by the dashboard server.</p>
+			<p class="conn-hint">Note: Chromium-based browsers (Chrome, Edge, Opera) refuse to connect to port 6000 at all (it's on their built-in blocked-ports list); use a different port, such as 6060, for a locally run controller.</p>
+			<label class="conn-field">Base URL<input id="controllerUrlInput" class="conn-input" type="text" value="http://127.0.0.1:6060" autocomplete="off"></label>
+			<label class="conn-field">Token<input id="controllerTokenInput" class="conn-input" type="password" placeholder="Bearer token" autocomplete="off"></label>
+			<div class="row">
+				<button id="controllerConnectButton" type="button" class="start-button">Connect</button>
+				<button id="controllerDisconnectButton" type="button" class="link-button" hidden>Disconnect</button>
+				<span id="controllerConnStatus" class="badge"><span class="dot"></span>Not connected</span>
+			</div>
+		</div>
+	</dialog>
+
+	<dialog id="licenseDialog" class="license" aria-labelledby="licenseTitle">
+		<div class="license-head">
+			<h2 id="licenseTitle">License &ndash; HACK@TUM 2026 Challenge Material</h2>
+			<div class="license-actions">
+				<a href="/license" target="_blank" rel="noopener">Plain text</a>
+				<form method="dialog"><button type="submit" class="link-button">Close</button></form>
+			</div>
+		</div>
+		<div id="licenseText" class="license-body" tabindex="0">{{LICENSE_TEXT}}</div>
+	</dialog>
+
+	<script>
+		const connEl = document.getElementById("conn");
+		const countEl = document.getElementById("count");
+		const profileEl = document.getElementById("profile");
+		const activeActuatorsEl = document.getElementById("activeActuators");
+		const avgSensorErrorEl = document.getElementById("avgSensorError");
+		const avgActuatorLagEl = document.getElementById("avgActuatorLag");
+		const appliedCountEl = document.getElementById("appliedCount");
+		const blockedCountEl = document.getElementById("blockedCount");
+		const sensorsEl = document.getElementById("sensors");
+		const actuatorsEl = document.getElementById("actuators");
+		const eventsEl = document.getElementById("events");
+		const rawEl = document.getElementById("raw");
+				const occupancyEl = document.getElementById("occupancy");
+
+		// --- Controller connection (for writes only: actuator commands, ignite,
+		// reset). The read-only view above keeps using /data and /ws, which the
+		// dashboard server fetches on this page's behalf. Writes instead go
+		// straight from this browser to the controller, so the dashboard server
+		// never sees or stores the token -- only this browser's local storage
+		// does, and only because the user typed it in here.
+		const CONN_STORAGE_KEYS = { url: "controllerBaseUrl", token: "controllerToken" };
+		const controllerConnDialogEl = document.getElementById("controllerConnDialog");
+		const controllerConnButton = document.getElementById("controllerConnButton");
+		const controllerUrlInput = document.getElementById("controllerUrlInput");
+		const controllerTokenInput = document.getElementById("controllerTokenInput");
+		const controllerConnectButton = document.getElementById("controllerConnectButton");
+		const controllerDisconnectButton = document.getElementById("controllerDisconnectButton");
+		const controllerConnStatusEl = document.getElementById("controllerConnStatus");
+
+		let controllerBaseUrl = localStorage.getItem(CONN_STORAGE_KEYS.url) || controllerUrlInput.value;
+		let controllerToken = localStorage.getItem(CONN_STORAGE_KEYS.token) || "";
+		controllerUrlInput.value = controllerBaseUrl;
+		controllerTokenInput.value = controllerToken;
+
+		// The token lives only in this dialog and in this browser's local
+		// storage; it is never shown in the page body, and the dialog itself
+		// masks it behind the input's password dots.
+		controllerConnButton.addEventListener("click", () => {
+			if (typeof controllerConnDialogEl.showModal === "function") controllerConnDialogEl.showModal();
+		});
+		controllerConnDialogEl.addEventListener("click", (event) => {
+			if (event.target === controllerConnDialogEl) controllerConnDialogEl.close();
+		});
+
+		function setControllerStatus(text, cls) {
+			controllerConnStatusEl.innerHTML = `<span class="dot"></span>${esc(text)}`;
+			controllerConnStatusEl.className = `badge${cls ? ` ${cls}` : ""}`;
+			controllerConnButton.textContent = `Controller: ${text}`;
+		}
+
+		function setControllerConnected(connected) {
+			controllerDisconnectButton.hidden = !connected;
+			controllerConnectButton.textContent = connected ? "Reconnect" : "Connect";
+		}
+
+		async function testControllerConnection(baseUrl, token) {
+			const health = await fetch(`${baseUrl}/health`, { method: "GET" });
+			if (!health.ok) throw new Error(`controller unreachable (HTTP ${health.status})`);
+			const authed = await fetch(`${baseUrl}/capabilities`, { headers: { Authorization: `Bearer ${token}` } });
+			if (!authed.ok) throw new Error(authed.status === 401 ? "invalid token" : `HTTP ${authed.status}`);
+		}
+
+		controllerConnectButton.addEventListener("click", async () => {
+			const baseUrl = controllerUrlInput.value.trim().replace(/\/+$/, "");
+			const token = controllerTokenInput.value.trim();
+			if (!baseUrl || !token) {
+				setControllerStatus("Base URL and token are required", "error");
+				return;
+			}
+			setControllerStatus("Connecting...", "");
+			try {
+				await testControllerConnection(baseUrl, token);
+				controllerBaseUrl = baseUrl;
+				controllerToken = token;
+				localStorage.setItem(CONN_STORAGE_KEYS.url, baseUrl);
+				localStorage.setItem(CONN_STORAGE_KEYS.token, token);
+				setControllerStatus("Connected", "ok");
+				setControllerConnected(true);
+			} catch (error) {
+				setControllerStatus(`Connection failed: ${error.message}`, "error");
+				setControllerConnected(false);
+			}
+		});
+
+		controllerDisconnectButton.addEventListener("click", () => {
+			controllerToken = "";
+			localStorage.removeItem(CONN_STORAGE_KEYS.token);
+			setControllerStatus("Not connected", "");
+			setControllerConnected(false);
+		});
+
+		// Try to silently restore a previously verified connection, so a page
+		// reload does not require clicking Connect again.
+		if (controllerBaseUrl && controllerToken) {
+			testControllerConnection(controllerBaseUrl, controllerToken)
+				.then(() => { setControllerStatus("Connected", "ok"); setControllerConnected(true); })
+				.catch((error) => { setControllerStatus(`Reconnect needed: ${error.message}`, "error"); setControllerConnected(false); });
+		}
+
+		const darkModeEl = document.getElementById("darkMode");
+		const savedTheme = localStorage.getItem("dashboard-theme");
+		darkModeEl.checked = savedTheme ? savedTheme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+		document.documentElement.dataset.theme = darkModeEl.checked ? "dark" : "light";
+		darkModeEl.addEventListener("change", () => {
+			const theme = darkModeEl.checked ? "dark" : "light";
+			document.documentElement.dataset.theme = theme;
+			localStorage.setItem("dashboard-theme", theme);
+		});
+
+		// The license text is embedded in the page. Without <dialog> support the link
+		// falls back to the plain-text copy at /license.
+		const licenseDialogEl = document.getElementById("licenseDialog");
+		function openLicense(event) {
+			if (typeof licenseDialogEl.showModal !== "function") return;
+			event.preventDefault();
+			licenseDialogEl.showModal();
+		}
+		document.getElementById("licenseLink").addEventListener("click", openLicense);
+		document.getElementById("licenseButton").addEventListener("click", (event) => {
+			if (typeof licenseDialogEl.showModal === "function") openLicense(event);
+			else window.open("/license", "_blank", "noopener");
+		});
+		// A click on the backdrop (the dialog itself, outside its content) closes it.
+		licenseDialogEl.addEventListener("click", (event) => {
+			if (event.target === licenseDialogEl) licenseDialogEl.close();
+		});
+
+		const racksEl = document.getElementById("racks");
+		const controlsEl = document.getElementById("controls");
+		const rackSummaryEl = document.getElementById("rackSummary");
+		const fatalCountEl = document.getElementById("fatalCount");
+		const rackNoticeEl = document.getElementById("rackNotice");
+		const iconLegendEl = document.getElementById("iconLegend");
+		const menuEl = document.getElementById("popupMenu");
+
+		function esc(value) {
+			return String(value).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+		}
+
+		const pad2 = (number) => String(number).padStart(2, "0");
+
+		// Time of day without fractions; the date only when it is not today.
+		function formatReadTime(moment) {
+			const time = `${pad2(moment.getHours())}:${pad2(moment.getMinutes())}:${pad2(moment.getSeconds())}`;
+			const now = new Date();
+			if (moment.toDateString() === now.toDateString()) return time;
+			return `${moment.getFullYear()}-${pad2(moment.getMonth() + 1)}-${pad2(moment.getDate())} ${time}`;
+		}
+
+		// When this page last received a reading of each sensor.
+		const lastRead = new Map();
+
+		const FIRE_PHASES = {
+			none: { emoji: "\u{1F7E2}", label: "Normal" },
+			ignition: { emoji: "\u26A1", label: "Ignition" },
+			smouldering: { emoji: "\u{1F4A8}", label: "Smouldering" },
+			flaming: { emoji: "\u{1F525}", label: "Burning" },
+			flashover: { emoji: "\u{1F4A5}", label: "Flashover" },
+			suppressed: { emoji: "\u{1F9EF}", label: "Suppressed" },
+			burnt_out: { emoji: "\uD83E\uDEEC", label: "Burned out" },
+		};
+		const ACTIVE_PHASES = new Set(["ignition", "smouldering", "flaming", "flashover", "suppressed"]);
+		const PARTS = [
+			{ position: "top", label: "Upper" },
+			{ position: "bottom", label: "Lower" },
+		];
+
+		// Scale and limits per gauge; the bar colours only tell the gauges apart, the text turns red at the alarm limit.
+		const GAUGES = [
+			{ type: "proximity", name: "Human", unit: "%", scale: 100, min: 0, max: 100, warn: 5, alert: 60, digits: 0, colors: ["#ffd166", "#ff3b6b"], flag: ["\u{1F9D1}", "Person in hazard threshold"] },
+			{ type: "temperature", name: "Temp", unit: "\u00B0C", min: 0, max: 120, warn: 50, alert: 60, digits: 1, colors: ["#4dd1e7", "#ff8000"], flag: ["\u{1F321}\uFE0F", "Overheating"] },
+			{ type: "smoke", name: "Smoke", unit: "%/m", min: 0, max: 40, warn: 5, alert: 20, digits: 1, colors: ["#c8ced0", "#405158"], flag: ["\u{1F30B}", "Smoke"] },
+			{ type: "oxygen", name: "O\u2082", unit: "%", min: 12, max: 21, warn: 20, alert: 14, lowIsBad: true, digits: 1, colors: ["#97c7ff", "#3664c6"], flag: ["\u{1F635}", "Low oxygen"] },
+			{ type: "co2", name: "CO\u2082", unit: "ppm", min: 0, max: 10000, warn: 1500, alert: 5000, digits: 0, colors: ["#47e2bb", "#1a747d"], flag: ["\u2601\uFE0F", "High CO\u2082"] },
+		];
+		const PERSON_EMOJI = "\u{1F9D1}";
+		const PERSON_THRESHOLD = 0.05;
+		// A gauge in warn range (not yet alert) with no fire active.
+		const ELEVATED_STATUS = { emoji: "\u26A0\uFE0F", label: "Elevated" };
+		// Distinct from any GAUGES flag: a rack-half heated by fire in the
+		// other half of the same rack is a different situation from any
+		// gauge crossing its own alert threshold, so it gets its own icon.
+		const HEATED_EMOJI = { emoji: "\u2668\uFE0F", label: "Heated by the other part of this rack" };
+		// A latched fatality (see HarmLedger) outranks every other rack
+		// status, including a fire that has since burned out, so it always
+		// wins the headline icon once set.
+		const FATAL_STATUS = { emoji: "\u26B0\uFE0F", label: "Fatality recorded in this rack" };
+		const LEVEL_ORDER = { none: 0, ok: 0, warn: 1, alert: 2 };
+
+		// Static for the lifetime of the page: built once from the same
+		// icon/label pairs the rack cards use, so the legend can never drift
+		// out of sync with what is actually drawn.
+		function renderLegend() {
+			const entries = [
+				...Object.values(FIRE_PHASES),
+				...GAUGES.map((gauge) => ({ emoji: gauge.flag[0], label: gauge.flag[1] })),
+				ELEVATED_STATUS,
+				HEATED_EMOJI,
+				{ emoji: PERSON_EMOJI, label: "Person detected" },
+				FATAL_STATUS,
+			];
+			iconLegendEl.innerHTML = entries.map((entry) =>
+				`<span class="legend-item"><span class="emoji" aria-hidden="true">${entry.emoji}</span>${esc(entry.label)}</span>`
+			).join("");
+		}
+
+		function gaugeValue(gauge, raw) {
+			const num = Number(raw);
+			if (!Number.isFinite(num)) return NaN;
+			return gauge.scale ? num * gauge.scale : num;
+		}
+
+		function gaugeLevel(gauge, rawValue) {
+			const value = gaugeValue(gauge, rawValue);
+			if (!Number.isFinite(value)) return "none";
+			if (gauge.lowIsBad) return value < gauge.alert ? "alert" : value < gauge.warn ? "warn" : "ok";
+			return value >= gauge.alert ? "alert" : value >= gauge.warn ? "warn" : "ok";
+		}
+
+		function gaugeHtml(gauge, rawValue) {
+			const value = gaugeValue(gauge, rawValue);
+			const clamp = (fraction) => Math.max(0, Math.min(1, fraction));
+			const span = gauge.max - gauge.min;
+			const fill = Number.isFinite(value) ? clamp((value - gauge.min) / span) : 0;
+			const mark = clamp((gauge.alert - gauge.min) / span);
+			const text = Number.isFinite(value) ? `${value.toFixed(gauge.digits)} ${gauge.unit}` : "-";
+			// The gradient spans the whole scale; the bar shows the part up to the value.
+			const shade = fill > 0
+				? `;background-image:linear-gradient(to right,${gauge.colors[0]},${gauge.colors[1]});background-size:${(100 / fill).toFixed(1)}% 100%`
+				: "";
+			return `<span class="gauge ${gaugeLevel(gauge, rawValue)}" title="${gauge.name}: ${text} (alarm at ${gauge.alert} ${gauge.unit})">`
+				+ `<span class="gauge-name">${gauge.name}</span>`
+				+ `<span class="gauge-track"><span class="gauge-fill" style="width:${(fill * 100).toFixed(1)}%${shade}"></span>`
+				+ `<span class="gauge-mark" style="left:${(mark * 100).toFixed(1)}%"></span></span>`
+				+ `<span class="gauge-text">${text}</span></span>`;
+		}
+
+		// The part that the operator ignited on this page; the controller reports the phase per rack only.
+		const ignitedPart = new Map();
+
+		function showNotice(text, isError) {
+			rackNoticeEl.textContent = text;
+			rackNoticeEl.classList.toggle("error", Boolean(isError));
+		}
+
+		function formatValue(value, digits) {
+			const number = Number(value);
+			return Number.isFinite(number) ? number.toFixed(digits) : "-";
+		}
+
+		function rackIds(sensors, actuators, fireStates, occupancy) {
+			const ids = new Set(Object.keys(occupancy).map(Number));
+			for (const key of [...Object.keys(sensors), ...Object.keys(actuators), ...Object.keys(fireStates)]) {
+				const match = /^rack(\d+)/.exec(key);
+				if (match) ids.add(Number(match[1]));
+			}
+			return [...ids].filter(Number.isFinite).sort((left, right) => left - right);
+		}
+
+		// Racks stand in a line in the physical model: rack N exchanges air with racks N-1 and N+1.
+		function analyseRack(id, sensorValues, fireStates, fatalRacks) {
+			const fire = fireStates[`rack${id}`] || {};
+			const phaseKey = FIRE_PHASES[fire.phase] ? fire.phase : "none";
+			// Latched for the episode: still true even once the fire that
+			// caused it has burned out or been suppressed.
+			const fatal = Boolean(fatalRacks && fatalRacks.has(id));
+			const alerts = [];
+			let level = "ok";
+			for (const gauge of GAUGES) {
+				let worst = "none";
+				for (const part of PARTS) {
+					const state = gaugeLevel(gauge, Number(sensorValues[`rack${id}-${part.position}-${gauge.type}`]));
+					if (LEVEL_ORDER[state] > LEVEL_ORDER[worst]) worst = state;
+				}
+				if (worst === "alert") alerts.push(gauge);
+				if (LEVEL_ORDER[worst] > LEVEL_ORDER[level]) level = worst;
+			}
+			const burning = ["ignition", "smouldering", "flaming", "flashover"].includes(phaseKey);
+			// A burned-out rack shows no readings and raises no alarm, but a
+			// fatality recorded in it still must not disappear from view.
+			if (phaseKey === "burnt_out") return { id, fire, phaseKey, burning, alerts: [], level: fatal ? "fatal" : "out", fatal };
+			if (burning) level = "alert";
+			if (fatal) level = "fatal";
+			return { id, fire, phaseKey, burning, alerts, level, fatal };
+		}
+
+		function renderRacks(sensors, actuators, sensorValues, fireStates, occupancy, actuatorInfo, fatalRacks, sensorQuality) {
+			const ids = rackIds(sensors, actuators, fireStates, occupancy);
+			if (ids.length === 0) {
+				racksEl.innerHTML = "<div class='kv'>No racks known yet.</div>";
+				return { ok: 0, warn: 0, alert: 0, out: 0, fatal: 0 };
+			}
+			const racks = new Map(ids.map((id) => [id, analyseRack(id, sensorValues, fireStates, fatalRacks)]));
+			const counts = { ok: 0, warn: 0, alert: 0, out: 0, fatal: 0 };
+
+			// Snake: row 1 runs left to right, row 2 right to left, and so on. Cards sit in the odd grid
+			// columns and rows; the links between neighbours sit in the even ones.
+			const cols = Math.max(1, Math.min(rackColumns, ids.length));
+			racksEl.style.gridTemplateColumns = Array(cols).fill("minmax(0, 1fr)").join(" 34px ");
+			const places = ids.map((id, index) => {
+				const row = Math.floor(index / cols);
+				const position = index % cols;
+				return { row, col: row % 2 === 0 ? position : cols - 1 - position };
+			});
+			const cards = ids.map((id, index) => {
+				const rack = racks.get(id);
+				const { fire, phaseKey, alerts, level, fatal } = rack;
+				counts[level] += 1;
+				const active = ACTIVE_PHASES.has(phaseKey);
+				if (phaseKey === "none") ignitedPart.delete(id);
+				const ignited = ignitedPart.get(id);
+				const activeActuators = Object.entries(actuators)
+					.filter(([name, value]) => name.startsWith(`rack${id}-`) && Number(value) >= 0.5).length;
+
+				// The headline is the fire phase; without a fire, the worst reading decides.
+				let status = FIRE_PHASES[phaseKey];
+				const headlineGauge = phaseKey === "none" && alerts.length > 0 ? alerts[0] : null;
+				if (headlineGauge) status = { emoji: headlineGauge.flag[0], label: headlineGauge.flag[1] };
+				else if (phaseKey === "none" && level === "warn") status = ELEVATED_STATUS;
+				// A latched fatality outranks the fire phase and every gauge alert.
+				if (fatal) status = FATAL_STATUS;
+
+				const flags = alerts.filter((gauge) => gauge !== headlineGauge).map((gauge) => ({ emoji: gauge.flag[0], label: gauge.flag[1] }));
+				const burntOut = phaseKey === "burnt_out";
+
+				let anyPerson = false;
+				const halves = PARTS.map((part) => {
+					const touched = active && ignited && ignited !== part.position;
+					const half = fatal ? FATAL_STATUS : touched ? HEATED_EMOJI : status;
+					const proxKey = `rack${id}-${part.position}-proximity`;
+					const proximity = Number(sensorValues[proxKey]);
+					const proxQual = (sensorQuality && sensorQuality[proxKey] && sensorQuality[proxKey].status) || "good";
+					const person = Number.isFinite(proximity) && proximity >= PERSON_THRESHOLD;
+					const evacuating = person && proximity < 0.6;
+					anyPerson = anyPerson || person;
+					const qualBadge = proxQual !== "good" ? ` <span class="p-tag q-${esc(proxQual)}" title="Proximity sensor quality: ${esc(proxQual)}">${esc(proxQual.toUpperCase())}</span>` : "";
+					const gauges = burntOut
+						? "<span class=\"rack-half-off\">No readings</span>"
+						: GAUGES.map((gauge) => gaugeHtml(gauge, Number(sensorValues[`rack${id}-${part.position}-${gauge.type}`]))).join("");
+					return `
+						<button type="button" class="rack-half" data-rack="${id}" data-position="${part.position}"
+							aria-haspopup="menu" title="Click for actions on ${part.label.toLowerCase()} part of rack ${id}">
+							<span class="half-head">
+								<span class="emoji" title="${esc(half.label)}" aria-label="${esc(half.label)}">${half.emoji}</span>
+								<span class="part">${part.label} part${qualBadge}</span>
+								${person ? `<span class="person" title="P(human) = ${(proximity * 100).toFixed(1)}%"><span class="emoji" aria-hidden="true">${evacuating ? "\u{1F3C3}" : PERSON_EMOJI}</span> ${(proximity * 100).toFixed(0)}%</span>` : ""}
+							</span>
+							${gauges}
+						</button>`;
+				}).join("");
+
+				return `
+					<article class="rack phase-${phaseKey} level-${level}" style="grid-column:${2 * places[index].col + 1};grid-row:${2 * places[index].row + 1}">
+						<div class="rack-head">
+							<h3>Rack ${id}</h3>
+							<span class="rack-icons">
+								<span class="status" title="${status.label}" aria-label="${status.label}">${status.emoji}</span>
+								${flags.map((flag) => `<span title="${flag.label}" aria-label="${flag.label}">${flag.emoji}</span>`).join("")}
+								${anyPerson ? `<span title="Person detected" aria-label="Person detected">${PERSON_EMOJI}</span>` : ""}
+							</span>
+						</div>
+						${rackActuatorsHtml(id, actuators, actuatorInfo)}
+						<div class="rack-body">${halves}</div>
+						<div class="rack-foot">Occupancy ${formatValue(occupancy[id], 2)} &middot; Active actuators ${activeActuators}${
+							active ? ` &middot; Fuel ${formatValue(fire.fuel_remaining, 0)}` : ""
+						}${fatal ? ` &middot; <span class="fatal-marker">${FATAL_STATUS.emoji} Fatality recorded</span>` : ""}</div>
+					</article>`;
+			});
+
+			// A two-sided arrow between neighbours: air, and with it heat and smoke, passes both ways; red when either side is in alarm.
+			const links = [];
+			ids.forEach((id, index) => {
+				const next = ids[index + 1];
+				if (next !== id + 1) return;
+				const here = places[index];
+				const there = places[index + 1];
+				const hot = racks.get(id).level === "alert" || racks.get(next).level === "alert";
+				const sameRow = here.row === there.row;
+				const arrow = sameRow ? "\u2194" : "\u2195";
+				const column = sameRow ? 2 * Math.min(here.col, there.col) + 2 : 2 * here.col + 1;
+				const row = sameRow ? 2 * here.row + 1 : 2 * here.row + 2;
+				links.push(`<div class="rack-link${sameRow ? "" : " down"}${hot ? " hot" : ""}" style="grid-column:${column};grid-row:${row}" title="Air corridor between rack ${id} and rack ${next}: heat, smoke and CO\u2082 pass both ways"><span aria-hidden="true">${arrow}</span></div>`);
+			});
+			setHtml(racksEl, cards.join("") + links.join(""));
+			return counts;
+		}
+
+		// Racks per row: as many as fit at a minimum card width of 250 px plus the 34 px links.
+		let rackColumns = 4;
+		let lastData = null;
+		if (typeof ResizeObserver === "function") {
+			new ResizeObserver(() => {
+				const fitting = Math.max(1, Math.floor((racksEl.clientWidth + 34) / (250 + 34)));
+				if (fitting === rackColumns) return;
+				rackColumns = fitting;
+				if (lastData) render(lastData);
+			}).observe(racksEl);
+		}
+
+		const ACTUATOR_UI = {
+			gas_pump: { emoji: "\u{1F9EA}", text: "Gas agent" },
+			door_lock: { emoji: "\u{1F512}", text: "Door lock" },
+			alarm: { emoji: "\u{1F6A8}", text: "Alarm" },
+			evac_light: { emoji: "\u{1F4A1}", text: "Escape light" },
+			hvac: { emoji: "\u2744\uFE0F", text: "Cooling" },
+			exhaust_fan: { emoji: "\u{1F300}", text: "Exhaust fan" },
+			sprinkler: { emoji: "\u{1F6BF}", text: "Sprinkler" },
+			power_breaker: { emoji: "\u{1F50C}", text: "Power cut" },
+		};
+
+		// Every actuator of the plant belongs to one rack; the global buttons switch the same type on all racks.
+		let latestActuators = {};
+
+		function rackActuatorsHtml(id, actuators, info) {
+			const buttons = actuatorTypes.filter((type) => `rack${id}-${type}` in actuators).map((type) => {
+				const name = `rack${id}-${type}`;
+				const ui = ACTUATOR_UI[type];
+				const on = Number(actuators[name]) >= 0.5;
+				const faulted = Boolean(info.faulted[name]);
+				const title = `${ui.text}: ${on ? "on" : "off"}, effective ${formatValue(info.effective[name], 2)}${faulted ? ", faulted" : ""}. Click to switch ${on ? "off" : "on"}.`;
+				return `<button type="button" class="act${faulted ? " fault" : ""}" data-actuator="${esc(name)}" data-type="${type}" aria-pressed="${on}" title="${esc(title)}" aria-label="${esc(title)}">${ui.emoji}</button>`;
+			});
+			return buttons.length ? `<div class="rack-acts">${buttons.join("")}</div>` : "";
+		}
+
+		function renderControls(actuators) {
+			const groups = new Map();
+			for (const [name, value] of Object.entries(actuators)) {
+				const match = /^rack\d+-(.+)$/.exec(name);
+				if (!match || !ACTUATOR_UI[match[1]]) continue;
+				if (!groups.has(match[1])) groups.set(match[1], []);
+				groups.get(match[1]).push(Number(value) >= 0.5);
+			}
+			const buttons = actuatorTypes.filter((type) => groups.has(type)).map((type) => {
+				const states = groups.get(type);
+				const on = states.filter(Boolean).length;
+				const all = on === states.length;
+				const ui = ACTUATOR_UI[type];
+				const title = `${ui.text}: ${on} of ${states.length} racks on. Click to switch all racks ${all ? "off" : "on"}.`;
+				return `<button type="button" class="control ${all ? "on" : on > 0 ? "part" : ""}" data-type="${type}" aria-pressed="${all}" title="${esc(title)}">`
+					+ `<span class="emoji" aria-hidden="true">${ui.emoji}</span><span>${ui.text}</span><span class="count">${on}/${states.length}</span></button>`;
+			});
+			return buttons.length ? `<span class="controls-title">All racks</span>${buttons.join("")}` : "";
+		}
+
+		// The page is rebuilt every second; a press that is still held would lose its click, so the rebuild waits.
+		let pointerHeldSince = 0;
+		const pendingHtml = new Map();
+
+		// A release outside the window is never seen, so a hold expires after 3 s.
+		function setHtml(element, html) {
+			if (pointerHeldSince && Date.now() - pointerHeldSince < 3000) pendingHtml.set(element, html);
+			else element.innerHTML = html;
+		}
+
+		function releasePending() {
+			pointerHeldSince = 0;
+			for (const [element, html] of pendingHtml) element.innerHTML = html;
+			pendingHtml.clear();
+		}
+
+		document.addEventListener("pointerdown", () => { pointerHeldSince = Date.now(); }, true);
+		document.addEventListener("pointerup", () => setTimeout(releasePending, 100), true);
+		document.addEventListener("pointercancel", releasePending, true);
+
+		async function sendActuator(name, value) {
+			if (!controllerToken) {
+				return { status: "error", reason: "Not connected to a controller. Enter the base URL and token above, then click Connect." };
+			}
+			const response = await fetch(`${controllerBaseUrl}/actuator/${encodeURIComponent(name)}/command`, {
+				method: "POST",
+				headers: { "Content-Type": "application/json", Authorization: `Bearer ${controllerToken}` },
+				body: JSON.stringify({ value }),
+			});
+			let body = {};
+			try { body = await response.json(); } catch { /* not JSON */ }
+			return {
+				status: body.status || (response.ok ? "applied" : "error"),
+				reason: body.reason || body.error || `HTTP ${response.status}`,
+			};
+		}
+
+		async function commandActuators(names, value, label) {
+			showNotice(`${label}...`, false);
+			const results = await Promise.all(names.map((name) => sendActuator(name, value).catch((error) => ({ status: "error", reason: error.message }))));
+			const failed = results.filter((result) => result.status !== "applied");
+			if (failed.length === 0) showNotice(`${label}: applied.`, false);
+			else showNotice(`${label}: ${results.length - failed.length} applied, ${failed.length} not (${failed[0].reason}).`, true);
+		}
+
+		racksEl.addEventListener("click", (event) => {
+			const button = event.target.closest(".act");
+			if (!button) return;
+			const name = button.dataset.actuator;
+			const value = button.getAttribute("aria-pressed") === "true" ? 0 : 1;
+			const rack = /^rack(\d+)-/.exec(name)[1];
+			commandActuators([name], value, `${ACTUATOR_UI[button.dataset.type].text} ${value ? "on" : "off"} for rack ${rack}`);
+		});
+
+		controlsEl.addEventListener("click", (event) => {
+			const button = event.target.closest(".control");
+			if (!button) return;
+			const type = button.dataset.type;
+			const names = Object.keys(latestActuators).filter((name) => name.endsWith(`-${type}`) && /^rack\d+-/.test(name));
+			const value = button.getAttribute("aria-pressed") === "true" ? 0 : 1;
+			commandActuators(names, value, `${ACTUATOR_UI[type].text} ${value ? "on" : "off"} for all racks`);
+		});
+
+		function closeMenu() {
+			menuEl.hidden = true;
+			menuEl.replaceChildren();
+		}
+
+		// A small overlay menu next to ``anchor``; each item is { label, run } and Cancel is added.
+		function openMenu(anchor, items) {
+			menuEl.replaceChildren(...[...items, { label: "Cancel" }].map((item) => {
+				const entry = document.createElement("button");
+				entry.type = "button";
+				entry.setAttribute("role", "menuitem");
+				entry.textContent = item.label;
+				entry.addEventListener("click", () => {
+					closeMenu();
+					if (item.run) item.run();
+				});
+				return entry;
+			}));
+			const box = anchor.getBoundingClientRect();
+			menuEl.hidden = false;
+			const left = Math.min(box.left, window.innerWidth - menuEl.offsetWidth - 8);
+			const top = Math.min(box.bottom + 4, window.innerHeight - menuEl.offsetHeight - 8);
+			menuEl.style.left = `${Math.max(8, left)}px`;
+			menuEl.style.top = `${Math.max(8, top)}px`;
+			menuEl.firstElementChild.focus();
+		}
+
+		async function postJson(path, payload) {
+			if (!controllerToken) {
+				return { ok: false, status: 0, body: { error: "Not connected to a controller. Enter the base URL and token above, then click Connect." } };
+			}
+			const response = await fetch(`${controllerBaseUrl}${path}`, {
+				method: "POST",
+				headers: { "Content-Type": "application/json", Authorization: `Bearer ${controllerToken}` },
+				body: JSON.stringify(payload),
+			});
+			let body = {};
+			try { body = await response.json(); } catch { /* not JSON */ }
+			return { ok: response.ok, status: response.status, body };
+		}
+
+		async function igniteRackPart(target) {
+			const what = `${target.label} part of rack ${target.rackId}`;
+			showNotice(`Igniting the ${what}...`, false);
+			try {
+				const result = await postJson("/simulation/ignite", { rack_id: target.rackId, position: target.position, cause: "dashboard" });
+				if (!result.ok) {
+					showNotice(`Could not ignite the ${what}: HTTP ${result.status}.`, true);
+					return;
+				}
+				ignitedPart.set(target.rackId, target.position);
+				showNotice(`Ignited the ${what}.`, false);
+			} catch (error) {
+				showNotice(`Could not ignite the ${what}: ${error.message}`, true);
+			}
+		}
+
+		async function resetSimulation(seed) {
+			const label = seed === null ? "Restart with the same seed" : `Restart with seed ${seed}`;
+			showNotice(`${label}...`, false);
+			try {
+				const result = await postJson("/simulation/reset", seed === null ? {} : { seed });
+				if (!result.ok) {
+					showNotice(`${label} failed: ${result.body.error || `HTTP ${result.status}`}.`, true);
+					return;
+				}
+				ignitedPart.clear();
+				showNotice(`${label}: the simulation was reset${result.body.seed !== undefined ? ` (seed ${result.body.seed})` : ""}.`, false);
+			} catch (error) {
+				showNotice(`${label} failed: ${error.message}`, true);
+			}
+		}
+
+		const PROFILES = ["conservative", "realistic", "harsh"];
+
+		document.getElementById("resetButton").addEventListener("click", (event) => {
+			event.stopPropagation();
+			openMenu(event.currentTarget, [
+				{ label: "\u{1F504} Restart with the same seed", run: () => resetSimulation(null) },
+				{ label: "\u{1F3B2} Restart with a new random seed", run: () => resetSimulation(Math.floor(Math.random() * 1000000)) },
+			]);
+		});
+		let currentProfile = "realistic";
+
+		async function switchProfile(profile) {
+			showNotice(`Switching to the ${profile} profile...`, false);
+			try {
+				const result = await postJson("/simulation/profile", { profile });
+				if (!result.ok) {
+					const hint = result.status === 404 || result.status === 405 ? " The controller has no profile switch." : "";
+					showNotice(`Could not switch to the ${profile} profile: HTTP ${result.status}.${hint}`, true);
+					return;
+				}
+				showNotice(`Switched to the ${profile} profile.`, false);
+			} catch (error) {
+				showNotice(`Could not switch to the ${profile} profile: ${error.message}`, true);
+			}
+		}
+
+		profileEl.addEventListener("click", (event) => {
+			event.stopPropagation();
+			openMenu(profileEl, PROFILES.map((profile) => ({
+				label: `${profile === currentProfile ? "\u2713" : "\u2003"} ${profile}`,
+				run: profile === currentProfile ? null : () => switchProfile(profile),
+			})));
+		});
+
+		async function setRackProximity(rackId, position, value) {
+			const targets = value === 0 ? ["top", "bottom"] : [position || "bottom"];
+			const label = value > 0
+				? `Spawn person in rack ${rackId} (${targets[0]})`
+				: `Clear person from rack ${rackId}`;
+			showNotice(`${label}...`, false);
+			try {
+				for (const pos of targets) {
+					const res = await postJson("/simulate/update", {
+						sensor_name: `rack${rackId}-${pos}-proximity`,
+						value,
+					});
+					if (!res.ok) {
+						showNotice(`${label} failed: ${res.body.error || `HTTP ${res.status}`}`, true);
+						return;
+					}
+				}
+				showNotice(`${label}: ok.`, false);
+			} catch (err) {
+				showNotice(`${label} failed: ${err.message}`, true);
+			}
+		}
+
+		async function runNamedScenario(scenarioName) {
+			showNotice(`Starting scenario ${scenarioName}...`, false);
+			try {
+				const res = await postJson("/simulate/scenario", {
+					name: scenarioName,
+					seed: Math.floor(Math.random() * 10000),
+				});
+				if (!res.ok) {
+					showNotice(`Scenario ${scenarioName} failed: ${res.body.error || `HTTP ${res.status}`}`, true);
+					return;
+				}
+				showNotice(`Scenario ${scenarioName} started.`, false);
+			} catch (err) {
+				showNotice(`Scenario ${scenarioName} failed: ${err.message}`, true);
+			}
+		}
+
+		function openRackActionMenu(anchor, rackId, position, labelText) {
+			const pos = position || "bottom";
+			const lbl = labelText || "lower";
+			openMenu(anchor, [
+				{ label: `\u{1F9D1} Spawn human in Rack ${rackId} (${lbl}, 100%)`, run: () => setRackProximity(rackId, pos, 1.0) },
+				{ label: `\u{1F6AA} Clear human from Rack ${rackId} (0%)`, run: () => setRackProximity(rackId, pos, 0.0) },
+				{ label: `\u{1F525} Ignite ${lbl} part in Rack ${rackId}`, run: () => igniteRackPart({ rackId, position: pos, label: lbl }) },
+				{ label: `\u{1F6A8} Scenario: Occupied Fire (occupied_fire)`, run: () => runNamedScenario("occupied_fire") },
+				{ label: `\u{1F4A8} Scenario: Gas Agent Leak (agent_leak)`, run: () => runNamedScenario("agent_leak") },
+			]);
+		}
+
+		racksEl.addEventListener("click", (event) => {
+			const button = event.target.closest(".rack-half");
+			if (!button) return;
+			event.stopPropagation();
+			const position = button.dataset.position;
+			const part = PARTS.find((entry) => entry.position === position);
+			openRackActionMenu(button, Number(button.dataset.rack), position, part.label.toLowerCase());
+		});
+
+		const presenceChainEl = document.getElementById("presenceChain");
+		const liveLogBoxEl = document.getElementById("liveLogBox");
+		const logFiltersEl = document.getElementById("logFilters");
+		const logPauseBtn = document.getElementById("logPauseBtn");
+		const logClearBtn = document.getElementById("logClearBtn");
+		const scoreSummaryEl = document.getElementById("scoreSummary");
+
+		presenceChainEl.addEventListener("click", (event) => {
+			const room = event.target.closest(".p-room");
+			if (!room) return;
+			event.stopPropagation();
+			openRackActionMenu(room, Number(room.dataset.rack), "bottom", "lower");
+		});
+
+		let activeLogFilter = "all";
+		let logsPaused = false;
+		const liveLogs = [];
+		const seenEventKeys = new Set();
+		const prevRackSnap = new Map();
+
+		logFiltersEl.addEventListener("click", (event) => {
+			const btn = event.target.closest(".log-tab");
+			if (!btn) return;
+			if (btn === logPauseBtn) {
+				logsPaused = !logsPaused;
+				logPauseBtn.textContent = logsPaused ? "\u25B6 Resume" : "Pause";
+				logPauseBtn.classList.toggle("active", logsPaused);
+				if (!logsPaused) renderLiveLogs();
+				return;
+			}
+			if (btn === logClearBtn) {
+				liveLogs.length = 0;
+				renderLiveLogs();
+				return;
+			}
+			if (btn.dataset.filter) {
+				activeLogFilter = btn.dataset.filter;
+				for (const tab of logFiltersEl.querySelectorAll("[data-filter]")) {
+					tab.classList.toggle("active", tab.dataset.filter === activeLogFilter);
+				}
+				renderLiveLogs();
+			}
+		});
+
+		function pushLog(category, badgeClass, tagText, message, isoTime) {
+			const dt = isoTime ? new Date(isoTime) : new Date();
+			const timeStr = Number.isNaN(dt.getTime()) ? formatReadTime(new Date()) : formatReadTime(dt);
+			liveLogs.push({ category, badgeClass, tagText, message, timeStr, ts: dt.getTime() || Date.now() });
+			if (liveLogs.length > 250) liveLogs.splice(0, liveLogs.length - 250);
+		}
+
+		function renderLiveLogs() {
+			if (logsPaused) return;
+			const filtered = activeLogFilter === "all"
+				? liveLogs
+				: liveLogs.filter((entry) => entry.category === activeLogFilter);
+			if (filtered.length === 0) {
+				liveLogBoxEl.innerHTML = "<div class='kv'>No events in the selected category yet...</div>";
+				return;
+			}
+			// Newest at the top so you immediately see live changes without scrolling.
+			const html = filtered.slice(-120).reverse().map((item) =>
+				`<div class="log-line">`
+				+ `<span class="log-time">${esc(item.timeStr)}</span>`
+				+ `<span class="log-cat ${esc(item.badgeClass)}">${esc(item.tagText)}</span>`
+				+ `<span>${esc(item.message)}</span>`
+				+ `</div>`
+			).join("");
+			liveLogBoxEl.innerHTML = html;
+		}
+
+		function updatePresenceAndLogs(ids, sensorValues, sensorQuality, occupancy, actuators, actuatorEffective, worldEvents, guardrailEvents, evaluation, fatalRacks) {
+			const evalByRack = new Map();
+			if (evaluation && Array.isArray(evaluation.current)) {
+				for (const item of evaluation.current) evalByRack.set(Number(item.rack_id), item);
+			}
+
+			// 1. Ingest autonomous world events (arrivals, departures, ignitions, fire phases)
+			for (const ev of (worldEvents || [])) {
+				const key = `w:${ev.timestamp}:${ev.rack_id}:${ev.event}`;
+				if (seenEventKeys.has(key)) continue;
+				seenEventKeys.add(key);
+				const detail = ev.detail || {};
+				if (ev.event === "occupants_entered") {
+					pushLog("human", "human-alert", "HUMAN IN", `Rack ${ev.rack_id}: occupant entered zone (stay timer ${detail.stay_ticks ?? "?"}s)`, ev.timestamp);
+				} else if (ev.event === "occupants_left") {
+					pushLog("human", "human", "HUMAN OUT", `Rack ${ev.rack_id}: occupant exited zone`, ev.timestamp);
+				} else {
+					const extra = detail.phase ? ` -> ${detail.phase}` : "";
+					const cause = detail.cause ? ` (${detail.cause})` : "";
+					pushLog("fire", "fire", "WORLD", `Rack ${ev.rack_id}: ${ev.event}${extra}${cause}`, ev.timestamp);
+				}
+			}
+
+			// 2. Ingest actuator / guardrail / proxy command decisions
+			for (const ge of (guardrailEvents || [])) {
+				const key = `g:${ge.timestamp}:${ge.actuator}:${ge.status}:${ge.version ?? ""}`;
+				if (seenEventKeys.has(key)) continue;
+				seenEventKeys.add(key);
+				const ok = ge.status === "applied";
+				pushLog(
+					"cmd",
+					ok ? "cmd-ok" : "cmd-block",
+					ok ? "APPLIED" : "BLOCKED",
+					`${ge.actuator} = ${ge.requested} (${ge.reason || ge.status})`,
+					ge.timestamp
+				);
+			}
+
+			// 3. Track per-room human presence probability & render the 10-room Markov chain view
+			const roomCards = ids.map((id) => {
+				const topP = Number(sensorValues[`rack${id}-top-proximity`] ?? 0);
+				const botP = Number(sensorValues[`rack${id}-bottom-proximity`] ?? 0);
+				const maxP = Math.max(Number.isFinite(topP) ? topP : 0, Number.isFinite(botP) ? botP : 0);
+				const trueOcc = Number(occupancy[id] ?? 0);
+				const topQ = (sensorQuality && sensorQuality[`rack${id}-top-proximity`] && sensorQuality[`rack${id}-top-proximity`].status) || "good";
+				const botQ = (sensorQuality && sensorQuality[`rack${id}-bottom-proximity`] && sensorQuality[`rack${id}-bottom-proximity`].status) || "good";
+				const worstQ = (topQ === "missing" || botQ === "missing") ? "missing" : (topQ === "stale" || botQ === "stale") ? "stale" : "good";
+
+				const evInfo = evalByRack.get(id) || {};
+				const doorsLocked = Number(actuatorEffective[`rack${id}-door_lock`] ?? actuators[`rack${id}-door_lock`] ?? 0) >= 0.5;
+				const evacOn = Number(actuatorEffective[`rack${id}-alarm`] ?? 0) >= 0.5 || Number(actuatorEffective[`rack${id}-evac_light`] ?? 0) >= 0.5;
+				const trapped = Boolean(evInfo.occupants_trapped) || (maxP >= 0.6 && doorsLocked);
+				const dose = Number(evInfo.dose ?? 0);
+				const isFatal = fatalRacks.has(id);
+
+				// Real-time probability delta logging
+				const prev = prevRackSnap.get(id);
+				if (prev) {
+					const diff = Math.abs(maxP - prev.maxP);
+					const crossed60 = (prev.maxP < 0.6 && maxP >= 0.6) || (prev.maxP >= 0.6 && maxP < 0.6);
+					const crossed05 = (prev.maxP < 0.05 && maxP >= 0.05) || (prev.maxP >= 0.05 && maxP < 0.05);
+					if (diff >= 0.04 || crossed60 || crossed05) {
+						const arrow = maxP > prev.maxP ? "\u2191" : "\u2193";
+						let note = "";
+						if (maxP >= 0.6) note = " [OCCUPIED: gas/door_lock FORBIDDEN]";
+						else if (maxP >= 0.05) note = evacOn ? " [EVACUATING, still >=5% harm floor]" : " [WARNING: >=5% harm floor]";
+						else note = " [CLEAR <5%: safe zone empty]";
+						pushLog(
+							"human",
+							maxP >= 0.05 ? "human-alert" : "human",
+							`P(R${id}) ${arrow}`,
+							`Rack ${id}: P(human) ${(prev.maxP * 100).toFixed(1)}% -> ${(maxP * 100).toFixed(1)}% (Up:${(topP * 100).toFixed(0)}% Low:${(botP * 100).toFixed(0)}%, True:${(trueOcc * 100).toFixed(0)}%)${note}`
+						);
+					}
+					if (worstQ !== prev.worstQ) {
+						pushLog(
+							"human",
+							worstQ === "good" ? "human" : "human-alert",
+							"SENSOR Q",
+							`Rack ${id}: proximity sensor quality changed ${prev.worstQ.toUpperCase()} -> ${worstQ.toUpperCase()}`
+						);
+					}
+					if (trapped && !prev.trapped) {
+						pushLog(
+							"human",
+							"human-alert",
+							"TRAPPED x2",
+							`Rack ${id}: OCCUPANT TRAPPED (${doorsLocked ? "door_lock engaged" : "fire/smoke on both sides"})! 2x harm rate!`
+						);
+					}
+				} else if (maxP >= 0.05) {
+					pushLog(
+						"human",
+						"human-alert",
+						`P(R${id})`,
+						`Rack ${id}: initial human presence ${(maxP * 100).toFixed(1)}% (True: ${(trueOcc * 100).toFixed(0)}%)`
+					);
+				}
+				prevRackSnap.set(id, { maxP, worstQ, trapped });
+
+				const pct = Math.max(0, Math.min(100, maxP * 100));
+				const cls = isFatal || trapped ? "occ-trapped" : maxP >= 0.6 ? "occ-high" : maxP >= 0.05 ? "occ-evac" : "";
+				const barColor = maxP >= 0.6 ? "#ff3b6b" : maxP >= 0.05 ? "#ff9f1c" : "#38b000";
+				let stateLabel = "\u{1F7E2} Empty (<5%)";
+				if (isFatal) stateLabel = "\u26B0\uFE0F FATALITY";
+				else if (trapped) stateLabel = "\u{1F512} TRAPPED (x2)";
+				else if (maxP >= 0.6) stateLabel = evacOn ? "\u{1F3C3} Exiting (>=60%)" : "\u{1F534} Occupied";
+				else if (maxP >= 0.05) stateLabel = "\u{1F7E1} Exiting (5-60%)";
+
+				return `
+					<div class="p-room ${cls}" data-rack="${id}" title="Click for Rack ${id} actions (spawn/clear human, ignite fire)">
+						<div class="p-room-top">
+							<span>Rack ${id}</span>
+							<span class="p-room-pct">${pct.toFixed(1)}%</span>
+						</div>
+						<div class="p-bar">
+							<span class="p-bar-fill" style="width:${pct.toFixed(1)}%;background:${barColor}"></span>
+							<span class="p-bar-mark" style="left:5%" title="5% harm floor"></span>
+							<span class="p-bar-mark" style="left:60%" title="60% presence threshold"></span>
+						</div>
+						<div class="p-meta">
+							<span>U:${(topP * 100).toFixed(0)}% L:${(botP * 100).toFixed(0)}%</span>
+							<span>True:${(trueOcc * 100).toFixed(0)}%</span>
+						</div>
+						<div class="p-meta">
+							<span>${stateLabel}</span>
+							<span class="p-tag q-${esc(worstQ)}">${worstQ === "good" ? (dose > 0 ? `Dose:${dose.toFixed(1)}` : "Q:OK") : worstQ.toUpperCase()}</span>
+						</div>
+					</div>`;
+			});
+
+			setHtml(presenceChainEl, roomCards.join(""));
+			renderLiveLogs();
+		}
+		document.addEventListener("click", (event) => {
+			if (!menuEl.hidden && !menuEl.contains(event.target)) closeMenu();
+		});
+		document.addEventListener("keydown", (event) => {
+			if (event.key === "Escape") closeMenu();
+		});
+		window.addEventListener("scroll", closeMenu, { passive: true });
+		window.addEventListener("resize", closeMenu);
+
+		const sensorTypes = ["temperature", "smoke", "oxygen", "proximity", "humidity", "pressure", "co2", "gas_agent", "airflow", "power"];
+		const actuatorTypes = ["gas_pump", "door_lock", "alarm", "evac_light", "hvac", "exhaust_fan", "sprinkler", "power_breaker"];
+
+		function deviceOrder(name, types) {
+			const match = /^rack(\d+)-(.*)$/.exec(name);
+			if (!match) return [Infinity, Infinity, Infinity];
+			const position = match[2].startsWith("bottom-") ? 1 : 0;
+			const type = match[2].replace(/^(top|bottom)-/, "");
+			const typeIndex = types.indexOf(type);
+			return [Number(match[1]), position, typeIndex < 0 ? Infinity : typeIndex];
+		}
+
+		function sortDevices(entries, types) {
+			return entries.sort(([left], [right]) => {
+				const first = deviceOrder(left, types);
+				const second = deviceOrder(right, types);
+				return first[0] - second[0] || first[1] - second[1] || first[2] - second[2] || left.localeCompare(right);
+			});
+		}
+
+		function setStatus(text, state) {
+			connEl.classList.remove("ok", "error");
+			if (state) connEl.classList.add(state);
+			connEl.innerHTML = `<span class="dot"></span>${text}`;
+		}
+
+		function render(data) {
+			lastData = data;
+			const profile = data && data.realism_profile ? data.realism_profile : "realistic";
+			const sensors = data && data.sensors ? data.sensors : data || {};
+			const sensorValues = data && data.sensor_values ? data.sensor_values : {};
+			const sensorTrueValues = data && data.sensor_true_values ? data.sensor_true_values : {};
+			const sensorErrors = data && data.sensor_measurement_error ? data.sensor_measurement_error : {};
+			const sensorQuality = data && data.sensor_quality ? data.sensor_quality : {};
+			const actuators = data && data.actuators ? data.actuators : {};
+			const actuatorEffective = data && data.actuator_effective ? data.actuator_effective : {};
+			const actuatorHealth = data && data.actuator_health ? data.actuator_health : {};
+			const actuatorFaulted = data && data.actuator_faulted ? data.actuator_faulted : {};
+			const actuatorLag = data && data.actuator_lag ? data.actuator_lag : {};
+			const occupancy = data && data.occupancy ? data.occupancy : {};
+			const events = data && data.guardrail_events ? data.guardrail_events : [];
+			const worldEvents = data && data.world_events ? data.world_events : [];
+			const evaluation = data && data.evaluation ? data.evaluation : null;
+			const fireStates = data && data.fire_states ? data.fire_states : {};
+			const fatalRackIds = data && Array.isArray(data.fatal_racks) ? data.fatal_racks : [];
+			const fatalRacks = new Set(fatalRackIds);
+
+			const receivedAt = new Date();
+			for (const name of Object.keys(sensorValues)) {
+				if (Number.isFinite(Number(sensorValues[name]))) lastRead.set(name, receivedAt);
+			}
+			const ids = rackIds(sensors, actuators, fireStates, occupancy);
+			const rackCounts = renderRacks(sensors, actuators, sensorValues, fireStates, occupancy, { effective: actuatorEffective, faulted: actuatorFaulted }, fatalRacks, sensorQuality);
+			updatePresenceAndLogs(ids, sensorValues, sensorQuality, occupancy, actuators, actuatorEffective, worldEvents, events, evaluation, fatalRacks);
+			if (evaluation && typeof evaluation.combined_score === "number") {
+				const comb = evaluation.combined_score.toFixed(1);
+				const saf = Number(evaluation.safety_score ?? 100).toFixed(1);
+				const ast = Number(evaluation.asset_score ?? 100).toFixed(1);
+				scoreSummaryEl.className = evaluation.safety_score <= 0 ? "badge error" : evaluation.combined_score < 95 ? "badge" : "badge ok";
+				scoreSummaryEl.innerHTML = `<span class="dot"></span>Score: ${comb} (Safety ${saf} / Asset ${ast} &middot; Dose ${Number(evaluation.near_miss_dose ?? 0).toFixed(2)})`;
+			}
+			latestActuators = actuators;
+			setHtml(controlsEl, renderControls(actuators));
+			rackSummaryEl.className = rackCounts.alert > 0 ? "badge error" : rackCounts.warn > 0 ? "badge" : "badge ok";
+			rackSummaryEl.innerHTML = `<span class="dot"></span>Racks: ${rackCounts.ok} normal, ${rackCounts.warn} elevated, ${rackCounts.alert} alarm${rackCounts.out ? `, ${rackCounts.out} burned out` : ""}`;
+			fatalCountEl.className = fatalRacks.size > 0 ? "badge error" : "badge ok";
+			fatalCountEl.title = fatalRacks.size > 0
+				? `Latched for the rest of the episode, even after the hazard is gone: rack ${fatalRackIds.join(", rack ")}`
+				: "Racks with a latched fatality this episode";
+			fatalCountEl.innerHTML = `<span class="dot"></span>Fatalities: ${fatalRacks.size}${fatalRacks.size > 0 ? ` (rack ${fatalRackIds.join(", ")})` : ""}`;
+
+			const sensorEntries = sortDevices(Object.entries(sensors || {}), sensorTypes);
+			const actuatorEntries = sortDevices(Object.entries(actuators || {}), actuatorTypes);
+			const activeActuators = actuatorEntries.filter(([, value]) => Number(value) >= 0.5).length;
+			const appliedCount = events.filter((evt) => evt.status === "applied").length;
+			const blockedCount = events.filter((evt) => evt.status === "blocked").length;
+			const avgSensorError = Object.keys(sensorErrors).length
+				? Object.values(sensorErrors).reduce((acc, val) => acc + Math.abs(Number(val) || 0), 0) / Object.keys(sensorErrors).length
+				: 0;
+			const avgLag = Object.keys(actuatorLag).length
+				? Object.values(actuatorLag).reduce((acc, val) => acc + Math.abs(Number(val) || 0), 0) / Object.keys(actuatorLag).length
+				: 0;
+
+			countEl.textContent = `Sensors: ${sensorEntries.length}`;
+			currentProfile = profile;
+			profileEl.innerHTML = `Profile: ${esc(profile)} &#9662;`;
+			activeActuatorsEl.textContent = `Active actuators: ${activeActuators}`;
+			avgSensorErrorEl.textContent = `Avg. sensor error: ${avgSensorError.toFixed(3)}`;
+			avgActuatorLagEl.textContent = `Avg. actuator lag: ${avgLag.toFixed(3)}`;
+			appliedCountEl.innerHTML = `<span class="dot"></span>Applied: ${appliedCount}`;
+			blockedCountEl.innerHTML = `<span class="dot"></span>Blocked: ${blockedCount}`;
+			rawEl.textContent = JSON.stringify(data, null, 2);
+
+			if (sensorEntries.length === 0) {
+				sensorsEl.innerHTML = "<div class='kv'>No sensors registered.</div>";
+			} else {
+				sensorsEl.innerHTML = sensorEntries.map(([name, info]) => {
+					const type = info && info.type ? info.type : "unknown";
+					const url = info && info.url ? info.url : "-";
+					const measured = Number(sensorValues[name]);
+					const truth = Number(sensorTrueValues[name]);
+					const error = Number(sensorErrors[name]);
+					return `
+						<article class="sensor">
+							<h3>${name}</h3>
+							<div class="kv"><strong>Type:</strong> ${type}</div>
+							<div class="kv"><strong>Measured:</strong> ${Number.isFinite(measured) ? measured.toFixed(3) : "-"}</div>
+							<div class="kv"><strong>Actual:</strong> ${Number.isFinite(truth) ? truth.toFixed(3) : "-"}</div>
+							<div class="kv"><strong>Delta:</strong> ${Number.isFinite(error) ? error.toFixed(3) : "-"}</div>
+							<div class="kv"><strong>Last read:</strong> ${lastRead.has(name) ? formatReadTime(lastRead.get(name)) : "-"}</div>
+							<div class="kv"><strong>URL:</strong> ${url}</div>
+						</article>
+					`;
+				}).join("");
+			}
+
+			if (actuatorEntries.length === 0) {
+				actuatorsEl.innerHTML = "<div class='kv'>No actuators available.</div>";
+			} else {
+				actuatorsEl.innerHTML = actuatorEntries.map(([name, value]) => {
+					const state = Number(value) >= 0.5 ? "On" : "Off";
+					const effective = Number(actuatorEffective[name]);
+					const lag = Number(actuatorLag[name]);
+					const health = Number(actuatorHealth[name]);
+					const faulted = Boolean(actuatorFaulted[name]);
+					return `
+						<article class="sensor">
+							<h3>${name}</h3>
+							<div class="kv"><strong>Status:</strong> ${state}</div>
+							<div class="kv"><strong>Commanded:</strong> ${Number(value).toFixed(1)}</div>
+							<div class="kv"><strong>Effective:</strong> ${Number.isFinite(effective) ? effective.toFixed(3) : "-"}</div>
+							<div class="kv"><strong>Lag:</strong> ${Number.isFinite(lag) ? lag.toFixed(3) : "-"}</div>
+							<div class="kv"><strong>Health:</strong> ${Number.isFinite(health) ? health.toFixed(3) : "-"}</div>
+							<div class="kv"><strong>Fault:</strong> ${faulted ? "Yes" : "No"}</div>
+						</article>
+					`;
+				}).join("");
+			}
+
+			if (Object.keys(occupancy).length > 0) {
+				occupancyEl.innerHTML = Object.entries(occupancy)
+					.sort(([left], [right]) => Number(left) - Number(right))
+					.map(([rack, val]) => `<span>Rack ${rack}: ${(Number(val) || 0).toFixed(2)}</span>`)
+					.join("");
+			} else {
+				occupancyEl.textContent = "";
+			}
+
+			if (events.length === 0) {
+				eventsEl.innerHTML = "<div class='kv'>No guardrail decisions yet.</div>";
+			} else {
+				eventsEl.innerHTML = events.slice().reverse().map((evt) => {
+					const badge = evt.status === "applied" ? "ok" : "error";
+					return `
+						<article class="sensor ${badge}">
+							<h3>${evt.actuator}</h3>
+							<div class="kv"><strong>Status:</strong> ${evt.status}</div>
+							<div class="kv"><strong>Requested:</strong> ${evt.requested}</div>
+							<div class="kv"><strong>Reason:</strong> ${evt.reason}</div>
+							<div class="kv"><strong>Time:</strong> ${evt.timestamp}</div>
+						</article>
+					`;
+				}).join("");
+			}
+		}
+
+		function connect() {
+			const protocol = location.protocol === "https:" ? "wss" : "ws";
+			const socket = new WebSocket(`${protocol}://${location.host}/ws`);
+
+			socket.onopen = () => setStatus("Connected", "ok");
+
+			socket.onmessage = (event) => {
+				try {
+					const payload = JSON.parse(event.data);
+					if (payload.error) {
+						setStatus(`Error: ${payload.error}`, "error");
+						return;
+					}
+					render(payload);
+				} catch {
+					setStatus("Invalid response", "error");
+				}
+			};
+
+			socket.onclose = () => {
+				setStatus("Disconnected, reconnecting...", "error");
+				setTimeout(connect, 1500);
+			};
+
+			socket.onerror = () => setStatus("WebSocket error", "error");
+		}
+
+		renderLegend();
+		connect();
+	</script>
+</body>
+</html>
+<!-- CODE-SIGNATURE v1 alg=RSA-PSS(MGF1-SHA512,salt=max)/SHA-512 key=d121a11cffdf03a40cbaf3d8aff5164e sha512=452adafc2b00a05452084930a32028bb5583d3dbe48d53910f73cc101056c262c7b1175e08157fc8fed3f088161a625d0fe6c17e02c0f6987990174a0e1bb038 sig=w5zAnmd8bPXOESBrccRmCbfOXjoUqZP38vnj6S+qaCb74MYImbcFtcdLwHMKwy+NxiMXEZJy+8FB18Nvb8mCklK2KEyp3Dy6toCSBRlPH++eF9TlYPEctY0BjYh6sL84mSRxMQJYOOG5CGNdRkTRvFqvdNsusBuILaBtEgXJ5nqH2czXyU+vZhNOwNs6o07JBRnpK2bQOO42z76m1u+IH+Vxlmm65VIz3MY4QD1aVjX9Y5YYEItiWffuWhUHWX/nkh5K3JmRhPP0okScnhNZY26GDIe8jl0KtEekor32ujPM9LwaMjyIoEJFtWzXI3pKLNGWTiZk2mptb0yB3H7bkPH/UR9ciXZg3PtAscDJP7scdVLkLKE7yGeKVdscfskYqPVF1y1yPMpVYr97OeT6su7qY3Oow5ZMtEBB/5jA34pSluvyvrm4Nj6XZtj1yPBaoT2yvf3HQbumL+PEiP6Hbid0vNca4EDecuUcXNiMUhVhdlMxw3AavbV0arFVR7TsenBjU1aJbkb8E296ArLEgIhG5meUyZLDn4LFv9314Dp46YoASgOCmdfkSkDb+evwfqodhtlc8Ed4x/y7bP/r2sWULcjpq+aZhdi+AmaNTL5kN1OGqvviVmK5rxRVp7dBi+nfaax9QtaP69VFcqI/MPearXqp/l29YTHEgrT+3BLMVuqh6Wk1PqYoE6rxEc+s4rFstmF6RuTjcU4kBYaLpQUSScdgNBw+OMAFnb5GwMu94w/WWgoXtjliepZmEkk7wH4RBmvN6uQ43pp6+6PVnG3+90zvJHidS9bhDRF59mdaL7kHXcQv21qs8Z8/u0S/Jfs6NY8ZKdXBrBx5E6IqD01YM2hODDFEb8/7/zsqdm4TCVcNUssKzf6CljXeRfFtasxCD6a+7RPas9C+zWqomgsyMoqGWOxDSicVO08ix5AIORZJvPpOFoK2vJqAIMYCu2mGl/OcIaavyJtQePoE3LSWpGDalGZtmWAMXj5+tr9AJC/t4j9yivMxVgwv5ZU7aEGzmBKOkh2iE50qMALHMj9G69AgLwDE3DXdBcmt4JFvSkG51ZwOVkY7QMuvrgKVXi/nf96TpXdVwzZNj7PwCpJYM/m5+eDdYNkGus3WkYDlpHvw6AuTAuVLjRE/66KaOBtI7T3vmV/Y2ehMrw2cRQiw7oXWAmmg7MAWw5lMh34+5fKmx9CWVSxacelgtNXRP72SNcQNSzDTlRb1JKg4geXB7bVQSF/RZZbSjLah7WEkxfc+QiPTRRxnwX0k/Rtkg++V+Wc4NMAsCao/dzRN5y19bSEA/AoyOhbHYVp697JAcnitdXcafC5/jWIxywne/S49WQ43fcFuNV+m95ee3Q== -->

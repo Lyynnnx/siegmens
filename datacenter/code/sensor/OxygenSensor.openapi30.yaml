@@ -1,0 +1,46 @@
+openapi: 3.0.0
+info:
+  title: Oxygen Sensor API
+  version: 1.0.0
+
+servers:
+  - url: https://sensor-oxygen.example.com
+
+components:
+  securitySchemes:
+    BasicAuth:
+      type: http
+      scheme: basic
+    BearerAuth:
+      type: http
+      scheme: bearer
+
+security:
+  - BasicAuth: []
+  - BearerAuth: []
+
+paths:
+  /read:
+    get:
+      summary: Read oxygen saturation
+
+  /status:
+    get:
+      summary: Get sensor status
+
+  /failure/permanent:
+    post:
+      summary: Set permanent failure
+
+  /simulate/fire:
+    post:
+      summary: Enable or disable fire mode
+
+  /simulate/halon:
+    post:
+      summary: Enable or disable halon flooding
+
+  /simulate/recovery:
+    post:
+      summary: Start recovery mode
+# CODE-SIGNATURE v1 alg=RSA-PSS(MGF1-SHA512,salt=max)/SHA-512 key=d121a11cffdf03a40cbaf3d8aff5164e sha512=c3d39f4f49958bf0955824eb076fac85ba9a7efc2d58406084c37b71403b9e05c393c90a8d4f8fae4dbbbcece1a40ca1ee63b78e06d5726f22ce28a51767cb1c sig=cbVpujPrcMfeR5etpQ87o7lG3zCHl8j/gjfNKHiC68hn0iq6GtRjrTGoZaAHrF+d8qNjpi9XzWUEioyTNFpCi72qFglTh1DORLYyRJ6mR/S2jecmxCH+ES3Ss3BGf2+CtC/PvjhgYRhswzDeO28TyvCfmq5K5qHNTi5Ht0p2aLmnxVDGCNqzNXedtR5j0Nk75DT9FFZsBJZgFaZ+wi9dH9FPmg1T5vC/LX0UnJcZXUU9FJHM0ejxmxKbkmjQ1xOpYPbVvtLJTkIJn53n6vuaqfCptukvrrTQT99sQGzsZIpJKP00rr5n1fWt9OhqXlNQI99mA1u21AGz1XQxV2Yd3UoH6hdlPA4nfqbXC8Om/HQXUcxAGJ2ui/YDwnDVjbKk9hU6ObuWpItSSkPqnghABomZkUYjpm+D9qfvn4igYFxQUeJSjjPXU3GMp+JAxU37J7IPAnm6sxHeQheUuG2B4CTDIJ9xVrtY+zf9qQAVMNsW8358WTjIZqbHV3DSdVYVbZzkqEoTeHKCU9D/Ja3LL2W4MaJg0t/cl2ixZOLK1i+5Dz7snIemV/bLywYlGQPwdg+qkV90v+BAcE3AaURoKD5KztnHzeWzisELBEfjgYGvG88HVbTz99/dL3xAuvdFXZ/S+9wyR3Q4v82L5wVeyqq7y2DpbQZEMlwjCgxHuSoQL7eP1a9rY7lhdZQQRfxLWT7f7ETABPotOeeCoMvXVmZfjprkV0QLbrQ3crZF2VBFSfTnEQhSPbaPC89uqT2w7uornkCZuxNNUuMPVhLoxWHnACezvg/SnhibtSOYZoox+B2i/l04ORqxkUzloXXduJGBnJgd6JWKVUl0VfjkEpLb9fll8Xv5KWI8Z6w4PYG2DZumuf9jlL0GAWmBWmNPvxnlIJZWoBKzkv809a8RpbQZ31ZE9Lx3MER0Li5luswaXexU5xhT/pMCxM/dIl8N06i3mvQy2mnB1ZTmhfjyx8sUqU8qCIYTHwWO0RC0shuzr8ZMitj5GEG5tr8cIAxTaQP+s+nx9DphkORRVzBt0i480yIDBX2YkOoj7wiPQjNwJBJAkVcGg0d7XpHastakJhhPjyStKj3SzpWnG0g+RtcD+IYKyUt5okuY4ykqW6iSP8eqoK1vkUsEWPoyCCXDv0cOGgaHxNETxJ6E+eqDjTV8GlhThyTZa63hFoVP+gjNmOdl722BNpLvOAXcQGEgsdWIfawpjzFcUwsl+VNsirFew+Y0SbdxmypL2IlsyKusSMm8h3jfGwrFuVLIxhxI6GHD1IlxQ4x4TLwnR1s273Qk7QJwcxrMG+NgP2T8WUXf8wSi2/neSal1vjGMnxGbg086uBTuI0yVkyCpNFUy7A==

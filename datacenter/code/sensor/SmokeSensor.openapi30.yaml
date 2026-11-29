@@ -1,0 +1,47 @@
+openapi: 3.0.0
+info:
+  title: Smoke Sensor API
+  version: 1.0.0
+
+servers:
+  - url: https://sensor-smoke.example.com
+
+components:
+  securitySchemes:
+    BasicAuth:
+      type: http
+      scheme: basic
+    BearerAuth:
+      type: http
+      scheme: bearer
+
+security:
+  - BasicAuth: []
+  - BearerAuth: []
+
+paths:
+  /read:
+    get:
+      summary: Read smoke level
+
+  /status:
+    get:
+      summary: Get sensor status
+
+  /failure/permanent:
+    post:
+      summary: Set permanent failure
+
+  /simulate/fire:
+    post:
+      summary: Enable or disable fire mode
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                active:
+                  type: boolean
+# CODE-SIGNATURE v1 alg=RSA-PSS(MGF1-SHA512,salt=max)/SHA-512 key=d121a11cffdf03a40cbaf3d8aff5164e sha512=7e7176b3c2b34860ab969ef95ae14695750db574b0a2531d0a11ebd7cb12e3f90d9f9503b6033b4d6ca4fa662ac64e3ae9a7a902fb4c87d31cbd185238c86e91 sig=HE4pFqp8gRSG6Rf3oaOH36P6THma5/CuBrgHOozgS76Z7+xj3V30v4Bs8IJ5FhYAsJrzocpqiRzsPiUN0U5+LmQ4knoMakzn+bvB5oCE1g8NcHZWtwbuZv0aOVrl0yLY4zbCdmrAbTA5Vn7yqg3IE4Y9FVVVIyqaWE9WZp3M8n8+b+xpu3ovXtEgvnwX7YJ+qk7tT3bb+9J/XScraa/69tSiOyiZIDvVoxeSdg2fHxLsukKfrHv0cInTr0AREWzivA9HRkURyNT1KV9MZQ6ICqmHaDIP0X2kQfMXrpVpCfyCJCwaGUAcGXEQ9tpHVKV032enNuBWyWjIEpz7qBMgAQwql6IqV/VlBgw+l5dwgHFCMaLTBMngOGYrQ9o+Uzr9P4N/AFHTDYU8oOI+B+1IWt3wcYn5ZOp6Tk6te6rU31laflw7rMU1sAM69tnoY9WMp/ScaeirPbaO/H4goeQI/S4RMMO1VBGasq74/TNdq3tCcun8ZdV2uFjFV88sF5CZbLAk5s8/0d8qhytAFEyE3jzv7ZIIAX+kDxro0UPFNRt+LkRtV5VJ9VnXVzdkq/wyAWGnscmvgzB3R9y7bBkKEYJgqJVWT3wt2kt5U2GJUj1eBv9AIzS4TvSqyURg3HRrNEZQOLEbN80DkUFfi7DrHKd1pJZvOPx8fHZ2OEdGuZWmrmdsMJ2tHBmb9nTWpMp9E7w84hAxueC9GDOhGvNeIO5tH+inGosWYZ/Jmr8KorAgIMTSUIzNYkpBIPpLCk1OdtI8V9XO8Kihsj12IXbxlnJgCfT5bii+lwpFqqKs6S2EL/chwFs7lNeUXmOTCZlZrdtFDCJP4jmqhjbWrdECmK5dKbZF+wu7g3AXRYmdyqaL3xAdo/6ZsJoBNHGx6NlZ0nWGVic5BCsaqgx1onXkL690nBwtK7jrBRgtkAEAAjikajmYAs3tczZbCdka3GGMhfnuDcEEfja9n8pVXig8dMIbc1+Wp3c8a7d4O/GZMFF3ijMhuX5EpYLDrEP3VEuKO4nf4UgC4MwOh4UfA6PFk/qAP7FbNvkvg1j/BE8gIdgQOfz90tgO1D58hsyBj4OEdR94sQ/XpuAJnMwbbvr4mL+vgmSegq1yh5ExAuurrV+i6q7zDT0eZ+P00i8tY86/LTVskxZkaS6utAhrT2gcbrM0hktAOT9Mso6+E4LiAV3ua/i4s1qEtSeF8GHqzSz1PwmNYVAS9MMtB7EfPIOHgLHKz8vxjtRcfqeUPxH3VaJ0YaBiwBJycQv3F3MmpASOj3a0jLsES+UU44NZYY8CluxrEfTM5LAx6wZ6+UV1YAnM0Zggj2e5Fls7VUI3auoKpLeUIeTEXHa+OZq8rBfUOg==

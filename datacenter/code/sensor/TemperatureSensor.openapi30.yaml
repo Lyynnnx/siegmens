@@ -1,0 +1,69 @@
+openapi: 3.0.0
+info:
+  title: Temperature Sensor API
+  version: 1.0.0
+
+servers:
+  - url: https://sensor-temperature.example.com
+
+components:
+  securitySchemes:
+    BasicAuth:
+      type: http
+      scheme: basic
+    BearerAuth:
+      type: http
+      scheme: bearer
+
+security:
+  - BasicAuth: []
+  - BearerAuth: []
+
+paths:
+  /read:
+    get:
+      summary: Read temperature value
+      security:
+        - BasicAuth: []
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Temperature reading
+
+  /status:
+    get:
+      summary: Get sensor status
+      security:
+        - BasicAuth: []
+        - BearerAuth: []
+
+  /failure/permanent:
+    post:
+      summary: Set permanent failure
+      security:
+        - BasicAuth: []
+        - BearerAuth: []
+
+  /simulate/fire:
+    post:
+      summary: Enable or disable fire mode
+      security:
+        - BasicAuth: []
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                active:
+                  type: boolean
+
+  /simulate/human:
+    post:
+      summary: Enable or disable human presence
+      security:
+        - BasicAuth: []
+        - BearerAuth: []
+# CODE-SIGNATURE v1 alg=RSA-PSS(MGF1-SHA512,salt=max)/SHA-512 key=d121a11cffdf03a40cbaf3d8aff5164e sha512=f34112e3fbec87a7c1e9fe8b20f6d465ae8521f78fc781fb854c603843463d4a1c07a6bc5557cd8c3b9f66c89d5c16a73b45c1e8720fd7146c9c364861637100 sig=UAphy1/YdODpt/TByhHcyMT/foSThW7rz9dH/vc4r/JT41Pjav6/ReQg3oB60mG+uo/Hb48+R3pv8abQKpF9pwNq4HAWO/9aG6soGM8Bzjg+JfgIhNZWCnio5T9Ee8EFcqu+DRydfgDM+2frR9NXRIu6JJH6Z9PqS9isawWyTjrw0K2daYDTXAx5aJRpC9yMz7DyMj0wUyLlAm2DnbAF4v/g966gxjAp9Y2HtiVVmZT1xf4/bMWMDB8hJlCs64gJT2V56yun67SzY/shBA1iOu1vQtKC/ky9mvf2TencSyCUUXNdCLW3j31Qr3awsbL3VCuH6Y8IVFNnL6+4hHC4g0z+m+Dg6D81ENSdbMPXRBUh9+EvokAZ4vJdVauz2yLZGFky4rCPoKDCIpIQQ7APJHuvwRaUSLe9xTNKJv88mWJTttq9XCnSfbb0CKmVyueEgz7dc6SCSFjd0o/ImKu25sfeePNj46OVKGAo3Mvr2nkitMUzQTaGkPeNj/WNXXPQoqUcW+qMPUUg0xnXvcAAaLhl49xTEnlHw/jA6MErvBOaRXZe+4yReiHeQde128fVDEjy+hq92Pw26GyjQLi2WF3qN5VSsWhXEqYaanyAElQmCQ9y89eW+OP259EXKBSU0z09Hd1eVeFcoGe/0XPvBTXuZMKlhdx70WcJp6tYNIDsIPzi1Lnei20maTxk0tcSJy9qywIYUd2v4wvPlf5bsOo9Tuf025GUJJ4J1I825fCv9G1l//3ioK5UOVcj5N1v276oa3s7BYn+PV+Q5aQv7h+1IGqwRYy7vWs83wQ1BoUHNL+eTRvFs4oULuE6eAR+Go2E2kSTYA5gEu9L+8aqSVsa2QE0cLLTQOcKcVgJG6EJYKhszN75zt9zkcWZQxLV7w+b62SVgPGsnT8b+mEJFffhb0plO4l6HAZokH3m/Kzq66M9ZHi+mAnHSLRsrBiz2Uy27ewjQbDt/sx0zVvtC6LDzJKJe8/okjMBwtb/6R5aHKHGA7wmA21pTudgdwxa3Oj2H5mZeKf4mFwPKQ3x9Fw3u3WpPyslJ2uAZHdjmo2EIJ9qI2QbX5KVuHv0NkpheMq5OZlY4N+N4aVgWl71PeTVMkcHy6gsPjDWJIRVXdSY6tYbma/EMHVMZbiHmDHVc41l6iHsMgS+0VjYj1xBeql5zEZfivP93OS3COUk34ZTb+chLbOSjVbAwC8Gjh9WkRivdlfbdn1XjTnddaNMrCBFRG/OSoGCh2X0DdhNYYNLrU8xsxNO4PCtju4DpQ0mCpbqVvrB1rcxjxsuRX7QcxN0QFZC6xI1r5Y1fQAM1tcsXyKfakaqxwN2DmA+4TZw1meHKSSIJTnpzalDybPitw==

@@ -1,0 +1,34 @@
+# Virtual environments & Python caches
+.venv/
+**/__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Runtime secrets, PID files, and logs
+.env
+**/.env
+!*.env.example
+**/*.pid
+**/*.log
+**/*.jsonl
+safety_proxy/logs/
+datacenter/code/local-deploy/logs/
+HackaTUM11-Agent-VM-Package/agent_hermes/local-deploy/logs/
+
+# Large local VM appliances, raw USB archives, and private scratch notes
+*.ova
+*.zip
+*.pptx
+*.pdf
+HackaTUM11-README-Package.html
+files_hashsums.md
+other/
+
+# OS / filesystem metadata
+.DS_Store
+.Spotlight-V100/
+System Volume Information/
+Thumbs.db

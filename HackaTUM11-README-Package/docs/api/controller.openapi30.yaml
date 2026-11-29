@@ -1,0 +1,230 @@
+openapi: 3.0.3
+info:
+  title: hackatum26 Controller API
+  version: 1.4.0
+  description: |
+    Participant-facing API for the virtual data center: device discovery,
+    sensor readings and history, actuator commands, and current world events.
+
+    Sensor names follow `rack<rack_id>-<top|bottom>-<sensor_type>`.
+    Actuator names follow `rack<rack_id>-<actuator_type>`.
+    Call `GET /capabilities` for the machine-readable device catalog.
+
+    The simulation runs continuously. Use the observation endpoints to
+    perceive the current plant state and the actuator endpoint to send commands.
+servers:
+  - url: http://127.0.0.1:6000
+security:
+  - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: token
+  schemas:
+    ObservationQuality:
+      type: object
+      required: [status, sample_tick, age_seconds]
+      description: Measurement status and sample age.
+      properties:
+        status:
+          type: string
+          enum: [good, stale, missing]
+        sample_tick:
+          type: integer
+          nullable: true
+          minimum: 0
+        age_seconds:
+          type: number
+          nullable: true
+          minimum: 0
+    ReadingSnapshot:
+      type: object
+      required: [timestamp, version, count, readings, quality]
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+        version:
+          type: integer
+        count:
+          type: integer
+        readings:
+          type: object
+          description: Current numeric observations keyed by sensor name.
+          additionalProperties:
+            type: number
+        quality:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/ObservationQuality'
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+    ActuatorCommandRequest:
+      type: object
+      required: [value]
+      properties:
+        value:
+          type: number
+          enum: [0, 1]
+paths:
+  /health:
+    get:
+      summary: Liveness probe with device counts
+      security: []
+      responses:
+        '200':
+          description: Controller is up
+  /capabilities:
+    get:
+      summary: Machine-readable device catalog and agent tool manifest
+      description: |
+        Returns the available sensor and actuator types, their units and
+        ranges, and the available agent tool definitions.
+      responses:
+        '200':
+          description: Plant capabilities
+        '401':
+          description: Unauthorized
+  /sensors:
+    get:
+      summary: List sensors with metadata and current values
+      parameters:
+        - in: query
+          name: rack_id
+          schema:
+            type: integer
+        - in: query
+          name: sensor_type
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Sensor inventory
+        '400':
+          description: Invalid filter
+        '401':
+          description: Unauthorized
+  /sensors/readings:
+    get:
+      summary: Bulk snapshot of all sensor values
+      parameters:
+        - in: query
+          name: rack_id
+          schema:
+            type: integer
+        - in: query
+          name: sensor_type
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Reading snapshot
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReadingSnapshot'
+        '400':
+          description: Invalid filter
+        '401':
+          description: Unauthorized
+  /sensors/{name}/history:
+    get:
+      summary: Recent time series of a single sensor
+      parameters:
+        - in: path
+          name: name
+          required: true
+          schema:
+            type: string
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 1000
+            default: 60
+      responses:
+        '200':
+          description: Sample series; each sample includes value, version, timestamp and ObservationQuality under quality.
+        '400':
+          description: Invalid sensor name or limit
+        '401':
+          description: Unauthorized
+        '404':
+          description: Sensor not found
+  /simulation/state:
+    get:
+      summary: Read current simulation status
+      responses:
+        '200':
+          description: Current simulation status
+  /actuators:
+    get:
+      summary: List actuator states
+      responses:
+        '200':
+          description: Actuator map
+  /actuator/{name}:
+    get:
+      summary: Get actuator state
+      parameters:
+        - in: path
+          name: name
+          required: true
+          schema:
+            type: string
+            example: rack1-alarm
+      responses:
+        '200':
+          description: Actuator state
+        '400':
+          description: Invalid actuator name
+        '404':
+          description: Actuator not found
+  /actuator/{name}/command:
+    post:
+      summary: Send an actuator command
+      parameters:
+        - in: path
+          name: name
+          required: true
+          schema:
+            type: string
+            example: rack1-gas_pump
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActuatorCommandRequest'
+      responses:
+        '200':
+          description: Command outcome (applied or blocked)
+        '400':
+          description: Invalid request
+        '404':
+          description: Actuator not found
+  /simulation/events:
+    get:
+      summary: Read recent simulation events
+      parameters:
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 1000
+            default: 50
+      responses:
+        '200':
+          description: World event log
+        '400':
+          description: Invalid limit
+        '401':
+          description: Unauthorized

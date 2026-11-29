@@ -1,0 +1,42 @@
+openapi: 3.0.0
+info:
+  title: Proximity Sensor API
+  version: 1.0.0
+
+servers:
+  - url: https://sensor-proximity.example.com
+
+components:
+  securitySchemes:
+    BasicAuth:
+      type: http
+      scheme: basic
+    BearerAuth:
+      type: http
+      scheme: bearer
+
+security:
+  - BasicAuth: []
+  - BearerAuth: []
+
+paths:
+  /read:
+    get:
+      summary: Read proximity detection
+
+  /status:
+    get:
+      summary: Get sensor status
+
+  /failure/permanent:
+    post:
+      summary: Set permanent failure
+
+  /simulate/human:
+    post:
+      summary: Enable or disable human presence
+
+  /simulate/fire:
+    post:
+      summary: Enable or disable fire mode
+# CODE-SIGNATURE v1 alg=RSA-PSS(MGF1-SHA512,salt=max)/SHA-512 key=d121a11cffdf03a40cbaf3d8aff5164e sha512=68f7945aa302a90fc65f9506cb66228d1e762653636f75f444c9616bca96bbcd6ac8dfb3621c006c369b3817051b5ebb80d5c119eb1df058f540e47f018a10c4 sig=MvE34DCUez1O3JBS4Sdy+JdHzdWbZF9sMcF66FbhEjwjMvdzHW7LfEajDOGbYxzubS9uy4munq7bl3Rgw8Bh3zrWBjnKKI2Kz98KKTFCiIlsjxZhss3OuBTRNG46bTCCmgSKlQ8/2y7fF22piKwYfOnyMc8vBgHBbSDfG302KP8p+bzDEo7g/5Hb0meRHzTWxr0CW4dMdWFJJkWaFav7BVMXlACVDIS225fjysSgwQfxKKHDfJSQ7PtDwDsLky8ikexwpgpXd7QIJhsuP5NDiwyCpXQqNbLY+Z/BtI1p1rgbXfMa4sP+/tnq3XGTDqPh54gbglST/IZldtnY9wAcRru60m7mnmNKh1lbYHhXNgzgSKbXYwIv0Z4qy0FDE074HpkXEnYIAH9iU2VC532RdJThOkhAfDD6Kej9I6PtDgx1YowmktX0MHw20FcFxNOicPydpVMI/g/Ab+HKJ19VI3mPl0DLOoiAdLFThQwCasl5oMAl4Gg3LUh7aIfTU6TBXxhwYWR3l2dWlKeAfYpiCAuAiyEQAZe8cRMnnigHcd8285r92Sxea08OwLvpZ7BXDOGUlGP+6+npNKA846pR0z7OY9Dk965/nd8QQJlggDzpdds6FX0dVqMxtFDvUkx8Sb9sQPi9bw90oTBJyhWEDtMULzPxD1T1/ODv0dbDN91IGABqavRetRGpg1magqAOPn5aFPo9/zNXwWzq29q2EgPCQEabHLaHKv7lAEnuo9DpGoQndU5MQyQ7LBIkivN15qf7MDjXxiKCDao8LoEsbuO/HDYXbpQqP9nSqAutdwlsIRYI2vK+v2PQXZKwHvlng19jVOZ2ojGKYbNlFfi8EysQYKSV9T2v8JbUzVQdkj/sWskDBmKxtlMxWGz032us48FdP+G8dHvEMN0K7MNYFKu1ELRJp5zqnYIKpOwOvn2GAR4bP8PuV2cqn9WRpBYDAO2FcU898pqBO8hREa40U9m+ifhl6LsZL0ImltUIVifJzlRiG1ps4Dw0qCI6ulIxW+zFpAq8W4fhy7mF2762cQD5RgBi+xNA9x0iGWVYazL9F4WG0oMigEnGwl/RlQSd15r0AnINEHKQeIrGH4GWRrQqi3SXDs3/g0rFMvcEWa5N7OI4udcYcoVIgMIMuKzaQk1qAT6pKaTOmNG0SZd9AFfEURFa5MFVNbyH8eBbZLarvv+McygGnvqcQmQV9qM3Ztr80EjlP4+hxr47wXwBoVgFCKjlzdsR5ZSekGmbhPg9brzc+HWGrRdtSSNX0PHFicwuzKn1Txc6KGuOmfOE0D/tKVRfGq/e3CbmiYtiSFTygIsSL4NeneacD1skdFk3HjSqkhjJL8mppV238Lx1bw==

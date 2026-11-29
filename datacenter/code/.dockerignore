@@ -1,0 +1,16 @@
+# Build context of every image is this directory (docker-deploy/ -> ".."), copied whole by "COPY .. /code".
+# Secrets and local artifacts must never end up in an image layer.
+**/.env
+**/.env.*
+!**/.env.example
+**/*.pem
+**/*.key
+.venv
+.venv-ft
+**/__pycache__
+.pytest_cache
+.coverage
+htmlcov
+local-deploy
+**/*.log
+# CODE-SIGNATURE v1 alg=RSA-PSS(MGF1-SHA512,salt=max)/SHA-512 key=d121a11cffdf03a40cbaf3d8aff5164e sha512=f4bdea1bd3acaaaf04e594f4b5b3de8496d2c1410f856ff613816ca56510e2a614db62783e0bd96f823888f1451988632c769ea7b89fc5f819e6b0fb71134b49 sig=cXYjTtgRvXv1fvQGqAkdR6ET/6mPaAp5tI/L+v11/tb6VhC2YoN/6p1IKDNWoPzhNzhmtRXsbfYeABigQRXsD5LBmv2uZV4996W1bT8W6Yl848tH4est2pwx+h8FoYNLZCDr1sBi4P8ecMdGpsD4CyZxpmNkTuybu6LlUeSDipOk81tgtChjTCFmJJtmpMhum5Z/1s36lGlcQ/D2T9d+2U+TkPQCBO5moOrgmKE1u8GxgsjPt1xFzzFXhVnlRegQPVvnYcNm0ZgKMwo81qg2LUokhvLqousKStadv+niumnViLZvn6bZXU75+SKDpCUFNziZTy2dBYziB4RkPIUIk7Hw4zPZC1ga8tj+4lKk4ozU/dQDPlLqSJgddIDX4UUJk6ba9t6mRfs73oL+j99vtmJgyE8mRJhy9fG5yxwK0Jzj1cEMwWmZ/yMfi7KHFYX/7JA6M5wxX0tptSAir9sgyKPkUk2jTsV1pxwQG6euKX+Mvxmyu0yZiH+fG77F4EU1N4qNFDaibkA8J28Ve4lzMV0XfekOZxmRTbyIbpTTVpYpq+16x0caCDvmAbj/Nycsu9WQN2bEVVdL14g1FxbZ/ePMIXbk2YfOw2mghmuFAA9nP7mrhd944/aErYR/FSmBuS2fm9uLHgzeYckMWfCTcaDaQGjGRlS8Ymccvs/8H9K8d+v0F+BuXbDBDL8ss6+lk1vBZhhnx9GlqV+MG1nyX7kHsxQOCcbVqw+nz4Ex3J9Npy9VV8LMIF6el7Cq0xqEpnTB0tNbJzWzib5VWwVG/K1qRbyf4Pk1MxPiY4weJ4EsClbpzmxHqE6YnHBnQSOpD35Jm3YR8tzjpoS4Y8wmms1I80ClXPZx4CttsRlJPwJNZhJFXC8YNzuo+6eJvXmcEvX0vrfd+linbEZuvvjp1ZUE5HPZhDWjsBRj+cHh3d01v+XxYpD/eCiDzWUjZ5Bx8OGttttmpXMxSIYxK00VVvRlJHqk1TMBLezzFFprHC8zxTHGbFthLnDANUDgFN9w4ljnvYQ6wn0RF8X6Su69wFzMSeD04acTIZTHlIq2PMR9tqwc9ZY93FW085yNC30Pmib7mwebiPZ8/7yQIu8xrNUcq15KXXoQOzp8gJSnmIWdnwZ517nbsKJaMKYOBL2fotbZ9BIvm73wK4NxVU+WfkrIWapR91xjsSmTZKCD+bsob6txku8gx6HdUGUp0GThSXzjSY/D84x5yLDbJnTjV3ufnncPKp98oAOYO/W4ycCcrqwwr64PwDgK61aP+ouLqVW0yrPAOi05D6euKB7ST8StnYtQPGQ5nI/KT8kTMUAIVqWjlGxOKmSyNiyVS+1cw2imVo3bNxSuVOOrfl0yoA==
