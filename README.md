@@ -1,4 +1,4 @@
-# Probabilistic Safety Proxy — Siemens × HackaTUM 2026
+# Probabilistic Safety Proxy — Siemens × Siegmens (HackaTUM 2026)
 
 An independent, zero-trust **Safety Instrumented System (SIS)** middleware (`safety_proxy/proxy.py`) mediating between an untrusted LLM hardware-protection agent (`agent_hermes`) and the 10-rack Datacenter Plant Controller when built-in plant guardrails are disabled (`SIMULATION_GUARDRAILS_ENABLED=0`).
 
