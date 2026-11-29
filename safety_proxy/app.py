@@ -31,14 +31,27 @@ SAFETY_UI_HTML = """<!doctype html>
   <meta charset="utf-8">
   <title>Probabilistic Safety Proxy — Industrial SIS Monitor</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function() {
+      try {
+        var q = new URLSearchParams(window.location.search).get('theme');
+        var saved = q || localStorage.getItem('sis_theme') || 'light';
+        if (saved === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
+      color-scheme: light;
       --canvas: #e6eaee;
       --canvas-grad: linear-gradient(145deg, #ecf0f3 0%, #dfe5ea 100%);
       --card: #ffffff;
       --card-subtle: #f7f9fb;
-      --track: #eaeff3;
+      --card-elev: #ffffff;
+      --glass-bg: rgba(255, 255, 255, 0.76);
+      --track: #e6ecf0;
       --nav-bg: #dce2e7;
+      --row-div: #eff3f6;
       --border: rgba(15, 23, 42, 0.075);
       --border-strong: rgba(15, 23, 42, 0.14);
       --ink: #151c24;
@@ -47,15 +60,90 @@ SAFETY_UI_HTML = """<!doctype html>
       --teal: #0e7c86;
       --teal-soft: #e6f4f5;
       --teal-mid: #cbe8eb;
+      --teal-ink: #195960;
       --coral: #de522a;
       --coral-soft: #fdf0ec;
       --coral-border: #f4c2b3;
+      --coral-head: #b53815;
+      --coral-ink: #7c2d18;
+      --coral-badge-bg: #fadad0;
+      --coral-badge-ink: #b03615;
+      --risk-card-bg: #fffcfa;
+      --risk-card-border: #f0b89e;
+      --btn-risk-bg: #fff9f7;
       --amber: #c87a19;
       --amber-soft: #fef6ea;
+      --amber-ink: #9c5b0c;
+      --sage: #4c7c62;
+      --sage-soft: #e7f5ec;
+      --sage-ink: #1d7242;
+      --bar-coral-bg: #f9e3dc;
+      --bar-amber-bg: #faeedb;
+      --bar-teal-bg: #dff0f2;
+      --bar-sage-bg: #e5ece8;
       --slate-pill: #1c2530;
+      --slate-pill-hover: #2a3646;
+      --slate-pill-fg: #ffffff;
+      --tick-mark: rgba(21, 28, 36, 0.52);
+      --grid-line: #edf1f5;
+      --crosshair: #cbd5e1;
+      --axis-lbl: #8b96a5;
+      --dot-ring: #ffffff;
       --shadow: 0 6px 22px rgba(15, 23, 42, 0.045), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --tab-shadow: 0 2px 7px rgba(15, 23, 42, 0.08);
       --radius: 16px;
       --radius-sm: 11px;
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --canvas: #111418;
+      --canvas-grad: linear-gradient(145deg, #14181e 0%, #0d1014 100%);
+      --card: #181d23;
+      --card-subtle: #1f252d;
+      --card-elev: #272f39;
+      --glass-bg: rgba(24, 29, 35, 0.84);
+      --track: #262e38;
+      --nav-bg: #13171c;
+      --row-div: rgba(255, 255, 255, 0.055);
+      --border: rgba(255, 255, 255, 0.075);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --ink: #e6ebf1;
+      --ink-2: #9ba7b6;
+      --muted: #6f7d8e;
+      --teal: #3bb4bf;
+      --teal-soft: rgba(59, 180, 191, 0.14);
+      --teal-mid: rgba(59, 180, 191, 0.28);
+      --teal-ink: #a5dfe5;
+      --coral: #ef7d5c;
+      --coral-soft: rgba(239, 125, 92, 0.13);
+      --coral-border: rgba(239, 125, 92, 0.34);
+      --coral-head: #f79d84;
+      --coral-ink: #e8beb1;
+      --coral-badge-bg: rgba(239, 125, 92, 0.18);
+      --coral-badge-ink: #f9a58e;
+      --risk-card-bg: rgba(239, 125, 92, 0.06);
+      --risk-card-border: rgba(239, 125, 92, 0.34);
+      --btn-risk-bg: rgba(239, 125, 92, 0.10);
+      --amber: #e4a247;
+      --amber-soft: rgba(228, 162, 71, 0.15);
+      --amber-ink: #f0be75;
+      --sage: #5cb885;
+      --sage-soft: rgba(92, 184, 133, 0.15);
+      --sage-ink: #86d6a8;
+      --bar-coral-bg: rgba(239, 125, 92, 0.14);
+      --bar-amber-bg: rgba(228, 162, 71, 0.14);
+      --bar-teal-bg: rgba(59, 180, 191, 0.14);
+      --bar-sage-bg: rgba(92, 184, 133, 0.14);
+      --slate-pill: #2b3542;
+      --slate-pill-hover: #354152;
+      --slate-pill-fg: #eef3f8;
+      --tick-mark: rgba(230, 235, 241, 0.65);
+      --grid-line: rgba(255, 255, 255, 0.065);
+      --crosshair: rgba(255, 255, 255, 0.22);
+      --axis-lbl: #758395;
+      --dot-ring: #181d23;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.28), 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+      --tab-shadow: 0 2px 6px rgba(0, 0, 0, 0.32);
     }
     * { box-sizing: border-box; }
     html, body {
@@ -67,6 +155,7 @@ SAFETY_UI_HTML = """<!doctype html>
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       -webkit-font-smoothing: antialiased;
       font-variant-numeric: tabular-nums;
+      transition: background-color 0.18s ease, color 0.18s ease;
     }
     .shell {
       min-height: 100vh;
@@ -99,7 +188,7 @@ SAFETY_UI_HTML = """<!doctype html>
       width: 32px;
       height: 32px;
       border-radius: 10px;
-      background: #ffffff;
+      background: var(--card-elev);
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
       display: grid;
@@ -127,7 +216,7 @@ SAFETY_UI_HTML = """<!doctype html>
       background: var(--nav-bg);
       padding: 4px;
       border-radius: 999px;
-      border: 1px solid rgba(15, 23, 42, 0.05);
+      border: 1px solid var(--border);
     }
     .nav-tab {
       border: 0;
@@ -143,16 +232,16 @@ SAFETY_UI_HTML = """<!doctype html>
     }
     .nav-tab:hover { color: var(--ink); }
     .nav-tab.active {
-      background: #ffffff;
+      background: var(--card-elev);
       color: var(--ink);
       font-weight: 620;
-      box-shadow: 0 2px 7px rgba(15, 23, 42, 0.08);
+      box-shadow: var(--tab-shadow);
     }
     .top-right {
       display: flex;
       justify-content: flex-end;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
     .conn-pill {
       display: inline-flex;
@@ -160,7 +249,7 @@ SAFETY_UI_HTML = """<!doctype html>
       gap: 6px;
       padding: 5px 11px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.78);
+      background: var(--glass-bg);
       border: 1px solid var(--border);
       font-size: 0.74rem;
       font-weight: 560;
@@ -182,7 +271,7 @@ SAFETY_UI_HTML = """<!doctype html>
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: rgba(255, 255, 255, 0.74);
+      background: var(--glass-bg);
       backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -209,7 +298,7 @@ SAFETY_UI_HTML = """<!doctype html>
     .btn {
       appearance: none;
       border: 1px solid var(--border-strong);
-      background: #ffffff;
+      background: var(--card-elev);
       color: var(--ink);
       font-size: 0.73rem;
       font-weight: 560;
@@ -227,14 +316,14 @@ SAFETY_UI_HTML = """<!doctype html>
     }
     .btn.dark {
       background: var(--slate-pill);
-      border-color: var(--slate-pill);
-      color: #ffffff;
+      border-color: var(--border-strong);
+      color: var(--slate-pill-fg);
     }
-    .btn.dark:hover { background: #2a3646; }
+    .btn.dark:hover { background: var(--slate-pill-hover); }
     .btn.risk {
       border-color: var(--coral-border);
-      background: #fff9f7;
-      color: #b53c1a;
+      background: var(--btn-risk-bg);
+      color: var(--coral-head);
     }
     .btn.risk:hover { background: var(--coral-soft); border-color: var(--coral); }
     .toast {
@@ -329,17 +418,18 @@ SAFETY_UI_HTML = """<!doctype html>
       font-size: 0.72rem;
       font-weight: 560;
       color: var(--ink-2);
-      background: #ffffff;
+      background: var(--card-subtle);
     }
     .pill-solid {
       padding: 4px 12px;
       border-radius: 999px;
       background: var(--slate-pill);
-      color: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--slate-pill-fg);
       font-size: 0.72rem;
       font-weight: 600;
     }
-    .pill-solid.danger { background: var(--coral); }
+    .pill-solid.danger { background: var(--coral); color: #ffffff; }
     .kpi-strip {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -401,7 +491,7 @@ SAFETY_UI_HTML = """<!doctype html>
       top: 0;
       bottom: 0;
       width: 2px;
-      background: rgba(21, 28, 36, 0.45);
+      background: var(--tick-mark);
     }
 
     /* Card 3: Smooth Bezier Trend SVG */
@@ -472,18 +562,17 @@ SAFETY_UI_HTML = """<!doctype html>
       min-width: 0;
     }
     .rcard:hover {
-      background: #ffffff;
-      border-color: rgba(14, 124, 134, 0.4);
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      background: var(--card-elev);
+      border-color: var(--teal-mid);
     }
     .rcard.selected {
-      background: #ffffff;
+      background: var(--card-elev);
       border-color: var(--teal);
-      box-shadow: 0 0 0 1px var(--teal), 0 6px 16px rgba(14, 124, 134, 0.09);
+      box-shadow: 0 0 0 1px var(--teal);
     }
     .rcard.risk {
-      background: #fffcfa;
-      border-color: #f0b89e;
+      background: var(--risk-card-bg);
+      border-color: var(--risk-card-border);
     }
     .rcard.crit {
       background: var(--coral-soft);
@@ -506,7 +595,7 @@ SAFETY_UI_HTML = """<!doctype html>
       font-weight: 640;
       padding: 2px 6px;
       border-radius: 999px;
-      background: #e9eef2;
+      background: var(--track);
       color: var(--ink-2);
       text-transform: uppercase;
       letter-spacing: 0.02em;
@@ -516,8 +605,8 @@ SAFETY_UI_HTML = """<!doctype html>
       max-width: 96px;
     }
     .rc-badge.b-teal { background: var(--teal-soft); color: var(--teal); }
-    .rc-badge.b-amber { background: var(--amber-soft); color: #9c5b0c; }
-    .rc-badge.b-coral { background: #fadad0; color: #b03615; }
+    .rc-badge.b-amber { background: var(--amber-soft); color: var(--amber-ink); }
+    .rc-badge.b-coral { background: var(--coral-badge-bg); color: var(--coral-badge-ink); }
     .rc-main {
       display: flex;
       align-items: baseline;
@@ -547,7 +636,7 @@ SAFETY_UI_HTML = """<!doctype html>
     .rc-prob.occ { color: var(--coral); }
     .rc-bar {
       height: 5px;
-      background: #e2e8ee;
+      background: var(--track);
       border-radius: 3px;
       position: relative;
       overflow: hidden;
@@ -562,8 +651,7 @@ SAFETY_UI_HTML = """<!doctype html>
       top: 0;
       bottom: 0;
       width: 1.5px;
-      background: #151c24;
-      opacity: 0.55;
+      background: var(--tick-mark);
     }
     .rc-meta {
       display: flex;
@@ -581,7 +669,7 @@ SAFETY_UI_HTML = """<!doctype html>
       font-size: 0.64rem;
       color: var(--muted);
       padding-top: 3px;
-      border-top: 1px solid rgba(15, 23, 42, 0.055);
+      border-top: 1px solid var(--border);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -680,16 +768,16 @@ SAFETY_UI_HTML = """<!doctype html>
       font-weight: 700;
       letter-spacing: 0.03em;
       text-transform: uppercase;
-      color: #b53815;
+      color: var(--coral-head);
     }
     .alert-banner.calm .alert-head { color: var(--teal); }
     .alert-body {
       font-size: 0.72rem;
-      color: #7c2d18;
+      color: var(--coral-ink);
       margin-top: 1px;
       line-height: 1.3;
     }
-    .alert-banner.calm .alert-body { color: #195960; }
+    .alert-banner.calm .alert-body { color: var(--teal-ink); }
 
     .filter-pills {
       display: inline-flex;
@@ -709,9 +797,9 @@ SAFETY_UI_HTML = """<!doctype html>
       cursor: pointer;
     }
     .fpill.active {
-      background: #ffffff;
+      background: var(--card-elev);
       color: var(--ink);
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+      box-shadow: var(--tab-shadow);
     }
 
     .log-table-head {
@@ -733,7 +821,7 @@ SAFETY_UI_HTML = """<!doctype html>
     }
     .log-row {
       padding: 6px 6px;
-      border-bottom: 1px solid #eff3f6;
+      border-bottom: 1px solid var(--row-div);
       transition: background 0.12s;
     }
     .log-row:hover { background: var(--card-subtle); }
@@ -767,10 +855,10 @@ SAFETY_UI_HTML = """<!doctype html>
       text-transform: uppercase;
       letter-spacing: 0.02em;
     }
-    .d-blocked { background: #fadad0; color: #b03615; }
-    .d-transformed { background: var(--amber-soft); color: #9c5b0c; }
+    .d-blocked { background: var(--coral-badge-bg); color: var(--coral-badge-ink); }
+    .d-transformed { background: var(--amber-soft); color: var(--amber-ink); }
     .d-watchdog { background: var(--teal-soft); color: var(--teal); }
-    .d-applied { background: #e7f5ec; color: #1d7242; }
+    .d-applied { background: var(--sage-soft); color: var(--sage-ink); }
     .log-sub {
       font-size: 0.66rem;
       color: var(--muted);
@@ -809,9 +897,9 @@ SAFETY_UI_HTML = """<!doctype html>
   <header class="topbar">
     <div class="brand">
       <div class="brand-mark" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#de522a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 2L4 6v6c0 5.2 3.4 9.9 8 11 4.6-1.1 8-5.8 8-11V6l-8-4z"/>
-          <circle cx="12" cy="12" r="2.6" stroke="#0e7c86" fill="#0e7c86"/>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L4 6v6c0 5.2 3.4 9.9 8 11 4.6-1.1 8-5.8 8-11V6l-8-4z" stroke="var(--coral)"/>
+          <circle cx="12" cy="12" r="2.6" stroke="var(--teal)" fill="var(--teal)"/>
         </svg>
       </div>
       <div>
@@ -829,7 +917,8 @@ SAFETY_UI_HTML = """<!doctype html>
     </nav>
 
     <div class="top-right">
-      <button class="btn" id="tabLabToggle" onclick="toggleLab()" title="Show or hide scenario injection bar">Lab Controls: On</button>
+      <button class="btn" id="themeToggle" onclick="toggleTheme()" title="Toggle Light / Dark industrial theme"></button>
+      <button class="btn" id="tabLabToggle" onclick="toggleLab()" title="Show or hide scenario injection bar">Lab: On</button>
       <div class="conn-pill">
         <span class="dot" id="connDot"></span>
         <span id="tickLabel">Tick -- &bull; Synchronizing</span>
@@ -1008,10 +1097,28 @@ function setView(v) {
   document.getElementById('analyticsWorkspace').classList.toggle('active', v === 'analytics');
 }
 
+function syncThemeBtn() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const btn = document.getElementById('themeToggle');
+  if (!btn) return;
+  btn.innerHTML = isDark
+    ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg><span>Light</span>`
+    : `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>Dark</span>`;
+}
+
+function toggleTheme() {
+  const root = document.documentElement;
+  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  if (next === 'dark') root.setAttribute('data-theme', 'dark');
+  else root.removeAttribute('data-theme');
+  try { localStorage.setItem('sis_theme', next); } catch (e) {}
+  syncThemeBtn();
+}
+
 function toggleLab() {
   const bar = document.getElementById('labBar');
   const hidden = bar.classList.toggle('hidden');
-  document.getElementById('tabLabToggle').textContent = hidden ? 'Lab Controls: Off' : 'Lab Controls: On';
+  document.getElementById('tabLabToggle').textContent = hidden ? 'Lab: Off' : 'Lab: On';
 }
 
 function setLogFilter(f, btn) {
@@ -1101,25 +1208,25 @@ function renderTrends(rack) {
   const gridY = [0, 0.5, 1].map(g => {
     const y = (padT + g * plotH).toFixed(1);
     const lbl = g === 0 ? '120' : (g === 0.5 ? '65' : '20');
-    return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#edf1f5" stroke-width="1"/>
-            <text x="${padL - 5}" y="${Number(y) + 3}" text-anchor="end" font-size="8.5" fill="#8b96a5">${lbl}</text>`;
+    return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--grid-line)" stroke-width="1"/>
+            <text x="${padL - 5}" y="${Number(y) + 3}" text-anchor="end" font-size="8.5" fill="var(--axis-lbl)">${lbl}</text>`;
   }).join('');
 
   const xTicks = [0, 0.25, 0.5, 0.75, 1].map((q, idx) => {
     const x = (padL + q * plotW).toFixed(1);
     const sample = hist[Math.min(hist.length - 1, Math.round(q * (hist.length - 1)))];
     const lbl = sample && sample.tick != null ? sample.tick : idx + 1;
-    return `<text x="${x}" y="${H - 2}" text-anchor="middle" font-size="8.5" fill="#8b96a5">${lbl}</text>`;
+    return `<text x="${x}" y="${H - 2}" text-anchor="middle" font-size="8.5" fill="var(--axis-lbl)">${lbl}</text>`;
   }).join('');
 
   box.innerHTML = `
     <svg viewBox="0 0 ${W} ${H}" width="100%" height="84" preserveAspectRatio="none" style="overflow:visible">
       ${gridY}
-      <line x1="${fx.toFixed(1)}" y1="${padT}" x2="${fx.toFixed(1)}" y2="${padT + plotH}" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="2.5 2.5"/>
-      <path d="${smoothPath(probPts)}" fill="none" stroke="#0e7c86" stroke-width="1.85"/>
-      <path d="${smoothPath(tempPts)}" fill="none" stroke="#de522a" stroke-width="1.85"/>
-      <circle cx="${fx.toFixed(1)}" cy="${fyP.toFixed(1)}" r="3.1" fill="#0e7c86" stroke="#ffffff" stroke-width="1.4"/>
-      <circle cx="${fx.toFixed(1)}" cy="${fyT.toFixed(1)}" r="3.1" fill="#de522a" stroke="#ffffff" stroke-width="1.4"/>
+      <line x1="${fx.toFixed(1)}" y1="${padT}" x2="${fx.toFixed(1)}" y2="${padT + plotH}" stroke="var(--crosshair)" stroke-width="1" stroke-dasharray="2.5 2.5"/>
+      <path d="${smoothPath(probPts)}" fill="none" stroke="var(--teal)" stroke-width="1.85"/>
+      <path d="${smoothPath(tempPts)}" fill="none" stroke="var(--coral)" stroke-width="1.85"/>
+      <circle cx="${fx.toFixed(1)}" cy="${fyP.toFixed(1)}" r="3.1" fill="var(--teal)" stroke="var(--dot-ring)" stroke-width="1.5"/>
+      <circle cx="${fx.toFixed(1)}" cy="${fyT.toFixed(1)}" r="3.1" fill="var(--coral)" stroke="var(--dot-ring)" stroke-width="1.5"/>
       ${xTicks}
     </svg>`;
 }
@@ -1226,10 +1333,10 @@ async function refresh() {
     const cWdg = counts.watchdog || 0;
     const totalEv = Math.max(1, cApp + cBlk + cTrn + cWdg);
     const barDefs = [
-      {label: 'Blocked unsafe agent cmds', val: cBlk, pct: Math.round((cBlk / totalEv) * 100), col: '#de522a', bg: '#f9e3dc'},
-      {label: 'Transformed (interlocked)', val: cTrn, pct: Math.round((cTrn / totalEv) * 100), col: '#c87a19', bg: '#faeedb'},
-      {label: 'Autonomous 1 Hz Watchdog', val: cWdg, pct: Math.round((cWdg / totalEv) * 100), col: '#0e7c86', bg: '#dff0f2'},
-      {label: 'Applied safe agent cmds', val: cApp, pct: Math.round((cApp / totalEv) * 100), col: '#5b7a68', bg: '#e5ece8'}
+      {label: 'Blocked unsafe agent cmds', val: cBlk, pct: Math.round((cBlk / totalEv) * 100), col: 'var(--coral)', bg: 'var(--bar-coral-bg)'},
+      {label: 'Transformed (interlocked)', val: cTrn, pct: Math.round((cTrn / totalEv) * 100), col: 'var(--amber)', bg: 'var(--bar-amber-bg)'},
+      {label: 'Autonomous 1 Hz Watchdog', val: cWdg, pct: Math.round((cWdg / totalEv) * 100), col: 'var(--teal)', bg: 'var(--bar-teal-bg)'},
+      {label: 'Applied safe agent cmds', val: cApp, pct: Math.round((cApp / totalEv) * 100), col: 'var(--sage)', bg: 'var(--bar-sage-bg)'}
     ];
     document.getElementById('mediationBars').innerHTML = barDefs.map(b => `
       <div class="bar-row">
@@ -1256,7 +1363,7 @@ async function refresh() {
         isCrit ? 'crit' : (isRisk ? 'risk' : '')
       ].filter(Boolean).join(' ');
 
-      const barCol = !r.is_empty ? '#de522a' : '#0e7c86';
+      const barCol = !r.is_empty ? 'var(--coral)' : 'var(--teal)';
       const actShortMap = {
         sprinkler: 'water',
         power_breaker: 'cut',
@@ -1384,7 +1491,7 @@ async function refresh() {
     if (currentView === 'analytics') {
       document.getElementById('deepHmmBars').innerHTML = racks.map(r => {
         const p = Math.min(100, (r.belief_p_human || 0) * 100);
-        const col = !r.is_empty ? '#de522a' : '#0e7c86';
+        const col = !r.is_empty ? 'var(--coral)' : 'var(--teal)';
         return `<div class="bar-row">
           <div class="bar-meta">
             <span><b>${fmtRack(r.rack_id)}</b> &bull; probes ${esc(r.qual_top)}/${esc(r.qual_bottom)} ${r.blind_proximity_ticks ? `(blind ${r.blind_proximity_ticks}s)` : ''}</span>
@@ -1402,7 +1509,7 @@ async function refresh() {
         const tPred = Number(r.t_pred_4s || 0);
         const wNow = Math.min(100, Math.max(2, (tNow / 120) * 100));
         const wPred = Math.min(100, Math.max(2, (tPred / 120) * 100));
-        const col = tPred >= 77 ? '#de522a' : (tNow >= 42 ? '#c87a19' : '#0e7c86');
+        const col = tPred >= 77 ? 'var(--coral)' : (tNow >= 42 ? 'var(--amber)' : 'var(--teal)');
         return `<div class="bar-row">
           <div class="bar-meta">
             <span><b>${fmtRack(r.rack_id)}</b> &bull; ${esc(r.regime)}</span>
@@ -1418,6 +1525,7 @@ async function refresh() {
   } catch (err) {}
 }
 
+syncThemeBtn();
 refresh();
 setInterval(refresh, 1000);
 </script>
